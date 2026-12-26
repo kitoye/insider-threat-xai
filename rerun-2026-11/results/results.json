@@ -1,0 +1,3187 @@
+{
+  "meta": {
+    "run_date": "2026-11-01",
+    "seed": 42,
+    "python": "3.12.15",
+    "sklearn": "1.9.1",
+    "xgboost": "3.0.2",
+    "tensorflow": "2.21.0",
+    "shap": "0.54.1",
+    "scipy": "1.18.1",
+    "data_file": "Final_ITD.csv (Drive id 1RxOvtaiS0cXdTiz22QZjYIvItvmu1Dk4); rebuilt from insider_threat_dataset.csv (Drive id 1ZJBu8_YWrxFK14--xlvcOvDDBR6Ridz_) by code/build_dataset.py, 29,880/29,880 rows identical",
+    "raw_records": 299880,
+    "raw_positive_records": 14940,
+    "raw_employees": 1666,
+    "malicious_employees": 83,
+    "balanced_records": 29880,
+    "features": 37,
+    "train": 23904,
+    "test": 5976,
+    "scaling": "z-score (StandardScaler) on the balanced set, as present in the data file; MLP and AE-MLP re-standardise on each training fold",
+    "hyperparameters": {
+      "Random Forest": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_split": 5,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "random_state": 42
+      },
+      "XGBoost": {
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "n_estimators": 300,
+        "max_depth": 7,
+        "learning_rate": 0.2,
+        "subsample": 0.8,
+        "colsample_bytree": 1.0,
+        "gamma": 0,
+        "random_state": 42
+      },
+      "MLP": "StandardScaler + MLPClassifier(128,), relu, adam, alpha=1e-4, lr=1e-3, max_iter=500",
+      "AE-MLP": "AE 37-32-d-32-37 (ReLU, linear out), MSE, Adam 1e-3, 50 epochs, batch 32, val 0.1; MLP d-32-16-1, BCE, 50 epochs, batch 32, val 0.1"
+    },
+    "raw_positive_days_flagged_is_malicious": 7442,
+    "entry_exit_median_minutes": [
+      491,
+      1020
+    ],
+    "raw_check_note": "computed from data.csv on 2026-11-01: 180 records per employee; 7,442 of 14,940 positive records have is_malicious=1; medians of first entry / last exit in minutes",
+    "run_files": [
+      "stage1.json",
+      "stage2.json",
+      "stage3.json",
+      "stage5.json",
+      "stage6.json",
+      "test_predictions.json"
+    ],
+    "xgboost_version_check": {
+      "2.1.4": {
+        "accuracy": 0.8944109772423026,
+        "precision": 0.8888155724183437,
+        "recall": 0.9016064257028112,
+        "f1": 0.8951653098521349,
+        "roc_auc": 0.9690755995871033,
+        "xgboost_version": "2.1.4"
+      },
+      "3.0.2": {
+        "accuracy": 0.8944109772423026,
+        "precision": 0.8888155724183437,
+        "recall": 0.9016064257028112,
+        "f1": 0.8951653098521349,
+        "roc_auc": 0.9690755995871033,
+        "xgboost_version": "3.0.2"
+      },
+      "3.4.1": {
+        "accuracy": 0.8949129852744311,
+        "precision": 0.8925482368596142,
+        "recall": 0.8979250334672021,
+        "f1": 0.8952285618952286,
+        "roc_auc": 0.9678578772923017,
+        "xgboost_version": "3.4.1"
+      }
+    },
+    "baseline_reference_ejcsit_test": {
+      "XGBoost": [
+        0.8944,
+        0.8888,
+        0.9016,
+        0.8952,
+        0.9691
+      ],
+      "AE-MLP": [
+        0.7877,
+        0.8681,
+        0.6784,
+        0.7616,
+        0.8704
+      ],
+      "note": "Table 1 of EJCSIT 14(2) 2026 (ej.txt), order acc/prec/rec/f1/auc"
+    }
+  },
+  "features": [
+    "employee_seniority_years",
+    "is_contractor",
+    "employee_classification",
+    "has_foreign_citizenship",
+    "has_criminal_record",
+    "has_medical_history",
+    "risk_travel_indicator",
+    "num_print_commands",
+    "total_printed_pages",
+    "num_print_commands_off_hours",
+    "num_printed_pages_off_hours",
+    "num_color_prints",
+    "num_bw_prints",
+    "ratio_color_prints",
+    "printed_from_other",
+    "print_campuses",
+    "num_burn_requests",
+    "max_request_classification",
+    "avg_request_classification",
+    "num_burn_requests_off_hours",
+    "total_burn_volume_mb",
+    "total_files_burned",
+    "burned_from_other",
+    "burn_campuses",
+    "is_abroad",
+    "is_hostile_country_trip",
+    "hostility_country_level",
+    "is_official_trip",
+    "num_entries",
+    "num_exits",
+    "total_presence_minutes",
+    "entered_during_night_hours",
+    "num_unique_campus",
+    "early_entry_flag",
+    "entry_during_weekend",
+    "first_entry_minutes",
+    "last_exit_minutes"
+  ],
+  "ambiguous_rows": 3501,
+  "group_mapping": {
+    "ambiguous_keys": 272,
+    "ambiguous_rows": 3501,
+    "employees_in_balanced": 1665
+  },
+  "single_split": {
+    "Random Forest": {
+      "accuracy": 0.8637884872824632,
+      "precision": 0.8714969241285031,
+      "recall": 0.8534136546184738,
+      "f1": 0.8623605005072709,
+      "roc_auc": 0.9458441194496863
+    },
+    "XGBoost": {
+      "accuracy": 0.8944109772423026,
+      "precision": 0.8888155724183437,
+      "recall": 0.9016064257028112,
+      "f1": 0.8951653098521349,
+      "roc_auc": 0.9690755995871033
+    },
+    "MLP": {
+      "accuracy": 0.8293172690763052,
+      "precision": 0.8609684519442407,
+      "recall": 0.785475234270415,
+      "f1": 0.8214910745537277,
+      "roc_auc": 0.9198048328969604
+    },
+    "AE-MLP": {
+      "accuracy": 0.785809906291834,
+      "precision": 0.8829596412556053,
+      "recall": 0.6589692101740294,
+      "f1": 0.7546952855500192,
+      "roc_auc": 0.8723708421369547
+    }
+  },
+  "confusion": {
+    "Random Forest": {
+      "TP": 2550,
+      "FP": 376,
+      "TN": 2612,
+      "FN": 438
+    },
+    "XGBoost": {
+      "TP": 2694,
+      "FP": 337,
+      "TN": 2651,
+      "FN": 294
+    },
+    "MLP": {
+      "TP": 2347,
+      "FP": 379,
+      "TN": 2609,
+      "FN": 641
+    },
+    "AE-MLP": {
+      "TP": 1969,
+      "FP": 261,
+      "TN": 2727,
+      "FN": 1019
+    }
+  },
+  "bootstrap_ci95": {
+    "Random Forest": {
+      "accuracy": [
+        0.8552501673360107,
+        0.8726572958500669
+      ],
+      "precision": [
+        0.8598769116653057,
+        0.8831542339779047
+      ],
+      "recall": [
+        0.8404616429056347,
+        0.8660722681453966
+      ],
+      "f1": [
+        0.8531813822510705,
+        0.8721744059599682
+      ],
+      "roc_auc": [
+        0.9403693353399697,
+        0.9507054168009588
+      ]
+    },
+    "XGBoost": {
+      "accuracy": [
+        0.8870481927710844,
+        0.901610609103079
+      ],
+      "precision": [
+        0.8783486664501539,
+        0.8997000999666778
+      ],
+      "recall": [
+        0.8905568068068068,
+        0.9121438912305813
+      ],
+      "f1": [
+        0.8869816731519965,
+        0.9030535687178025
+      ],
+      "roc_auc": [
+        0.9656430179827398,
+        0.9725102922860421
+      ]
+    },
+    "MLP": {
+      "accuracy": [
+        0.8199422690763052,
+        0.8390269410977242
+      ],
+      "precision": [
+        0.8481895573883659,
+        0.8740522237264734
+      ],
+      "recall": [
+        0.7707103780643533,
+        0.7994695424142261
+      ],
+      "f1": [
+        0.8102367508804535,
+        0.8322155920653916
+      ],
+      "roc_auc": [
+        0.9133044700444779,
+        0.9261359598356242
+      ]
+    },
+    "AE-MLP": {
+      "accuracy": [
+        0.7749330655957162,
+        0.7965194109772423
+      ],
+      "precision": [
+        0.8682911420269437,
+        0.8963734285139535
+      ],
+      "recall": [
+        0.6418522142259064,
+        0.6758413296195039
+      ],
+      "f1": [
+        0.7405266296071654,
+        0.7680408986692473
+      ],
+      "roc_auc": [
+        0.8633636935106465,
+        0.8812160110302493
+      ]
+    }
+  },
+  "bootstrap_paired_diff_ci95": {
+    "XGBoost - Random Forest": {
+      "recall": {
+        "diff": 0.048192771084337394,
+        "ci": [
+          0.03788055996484309,
+          0.05854791232144455
+        ]
+      },
+      "f1": {
+        "diff": 0.03280480934486407,
+        "ci": [
+          0.02511322667883572,
+          0.040574002070306675
+        ]
+      },
+      "roc_auc": {
+        "diff": 0.02323148013741705,
+        "ci": [
+          0.01989108399815012,
+          0.026807926584321753
+        ]
+      }
+    },
+    "XGBoost - MLP": {
+      "recall": {
+        "diff": 0.11613119143239625,
+        "ci": [
+          0.1025532000698253,
+          0.12864911538358925
+        ]
+      },
+      "f1": {
+        "diff": 0.07367423529840722,
+        "ci": [
+          0.06429630426675112,
+          0.08315387591186978
+        ]
+      },
+      "roc_auc": {
+        "diff": 0.049270766690142964,
+        "ci": [
+          0.04441361015895111,
+          0.05445947801871768
+        ]
+      }
+    },
+    "XGBoost - AE-MLP": {
+      "recall": {
+        "diff": 0.2426372155287818,
+        "ci": [
+          0.22673952051605278,
+          0.2580011458424736
+        ]
+      },
+      "f1": {
+        "diff": 0.14047002430211575,
+        "ci": [
+          0.1283604792469917,
+          0.15292154869290145
+        ]
+      },
+      "roc_auc": {
+        "diff": 0.09670475745014862,
+        "ci": [
+          0.0894399116519579,
+          0.10429183034855197
+        ]
+      }
+    },
+    "MLP - AE-MLP": {
+      "recall": {
+        "diff": 0.12650602409638556,
+        "ci": [
+          0.11258973156821327,
+          0.14077082128475343
+        ]
+      },
+      "f1": {
+        "diff": 0.06679578900370853,
+        "ci": [
+          0.056282308792008795,
+          0.07804127275888721
+        ]
+      },
+      "roc_auc": {
+        "diff": 0.04743399076000565,
+        "ci": [
+          0.04112922679544135,
+          0.054043239195480715
+        ]
+      }
+    },
+    "Random Forest - AE-MLP": {
+      "recall": {
+        "diff": 0.19444444444444442,
+        "ci": [
+          0.17787101386195833,
+          0.20955851277235613
+        ]
+      },
+      "f1": {
+        "diff": 0.10766521495725168,
+        "ci": [
+          0.09586563450363601,
+          0.11936338430200234
+        ]
+      },
+      "roc_auc": {
+        "diff": 0.07347327731273157,
+        "ci": [
+          0.06635879715799826,
+          0.0802606993441226
+        ]
+      }
+    }
+  },
+  "cv_folds": {
+    "Random Forest": [
+      {
+        "accuracy": 0.8674698795180723,
+        "precision": 0.8706954760297096,
+        "recall": 0.8631191432396251,
+        "f1": 0.866890756302521,
+        "roc_auc": 0.9477590751224443
+      },
+      {
+        "accuracy": 0.8569277108433735,
+        "precision": 0.8638689866939611,
+        "recall": 0.8473895582329317,
+        "f1": 0.8555499239736442,
+        "roc_auc": 0.9389521495173018
+      },
+      {
+        "accuracy": 0.85809906291834,
+        "precision": 0.86593707250342,
+        "recall": 0.8473895582329317,
+        "f1": 0.8565629228687416,
+        "roc_auc": 0.9404134834742809
+      },
+      {
+        "accuracy": 0.857095046854083,
+        "precision": 0.8669188445667125,
+        "recall": 0.8437081659973227,
+        "f1": 0.8551560379918589,
+        "roc_auc": 0.9425504897770465
+      },
+      {
+        "accuracy": 0.8676372155287818,
+        "precision": 0.8724991522550017,
+        "recall": 0.8611111111111112,
+        "f1": 0.8667677278086575,
+        "roc_auc": 0.9478105975889277
+      }
+    ],
+    "XGBoost": [
+      {
+        "accuracy": 0.9001004016064257,
+        "precision": 0.8959920503477973,
+        "recall": 0.9052878179384204,
+        "f1": 0.900615948060596,
+        "roc_auc": 0.9705382776084256
+      },
+      {
+        "accuracy": 0.8885542168674698,
+        "precision": 0.885970744680851,
+        "recall": 0.89190093708166,
+        "f1": 0.8889259506337558,
+        "roc_auc": 0.9644981084534479
+      },
+      {
+        "accuracy": 0.8863788487282463,
+        "precision": 0.8839374792151646,
+        "recall": 0.8895582329317269,
+        "f1": 0.8867389491242702,
+        "roc_auc": 0.9646376671344012
+      },
+      {
+        "accuracy": 0.8999330655957162,
+        "precision": 0.9042625169147497,
+        "recall": 0.8945783132530121,
+        "f1": 0.8993943472409152,
+        "roc_auc": 0.9693906146675053
+      },
+      {
+        "accuracy": 0.8995983935742972,
+        "precision": 0.8987975951903807,
+        "recall": 0.9006024096385542,
+        "f1": 0.8996990972918756,
+        "roc_auc": 0.9709925153536951
+      }
+    ],
+    "MLP": [
+      {
+        "accuracy": 0.8333333333333334,
+        "precision": 0.8531914893617021,
+        "recall": 0.8052208835341366,
+        "f1": 0.8285123966942148,
+        "roc_auc": 0.9218829243793559
+      },
+      {
+        "accuracy": 0.8237951807228916,
+        "precision": 0.8589981447124304,
+        "recall": 0.7747657295850067,
+        "f1": 0.8147105402076368,
+        "roc_auc": 0.915983881980398
+      },
+      {
+        "accuracy": 0.8197791164658634,
+        "precision": 0.8498718418161846,
+        "recall": 0.7767737617135207,
+        "f1": 0.8116803636999476,
+        "roc_auc": 0.9149442482110504
+      },
+      {
+        "accuracy": 0.8162650602409639,
+        "precision": 0.8741092636579573,
+        "recall": 0.7389558232931727,
+        "f1": 0.8008705114254625,
+        "roc_auc": 0.9145331885328015
+      },
+      {
+        "accuracy": 0.8207831325301205,
+        "precision": 0.8288164665523156,
+        "recall": 0.8085676037483266,
+        "f1": 0.8185668304252075,
+        "roc_auc": 0.9174960663716893
+      }
+    ],
+    "AE-MLP": [
+      {
+        "accuracy": 0.7961847389558233,
+        "precision": 0.8600488201790073,
+        "recall": 0.7074966532797858,
+        "f1": 0.7763496143958869,
+        "roc_auc": 0.881891185894851,
+        "ae_train_mse": 0.03832245618104935,
+        "ae_val_mse": 0.04802846163511276
+      },
+      {
+        "accuracy": 0.7806224899598394,
+        "precision": 0.8396111786148238,
+        "recall": 0.6937751004016064,
+        "f1": 0.759758108851017,
+        "roc_auc": 0.863963887679231,
+        "ae_train_mse": 0.0326099693775177,
+        "ae_val_mse": 0.047943662852048874
+      },
+      {
+        "accuracy": 0.7680722891566265,
+        "precision": 0.8500874125874126,
+        "recall": 0.6509370816599732,
+        "f1": 0.7373009855951478,
+        "roc_auc": 0.8582139244169897,
+        "ae_train_mse": 0.03663495182991028,
+        "ae_val_mse": 0.03335397690534592
+      },
+      {
+        "accuracy": 0.7739290495314591,
+        "precision": 0.8196017180788754,
+        "recall": 0.7024765729585006,
+        "f1": 0.7565327085961434,
+        "roc_auc": 0.8626712337973043,
+        "ae_train_mse": 0.03401411697268486,
+        "ae_val_mse": 0.0405941866338253
+      },
+      {
+        "accuracy": 0.7776104417670683,
+        "precision": 0.840937114673243,
+        "recall": 0.6847389558232931,
+        "f1": 0.7548422800221362,
+        "roc_auc": 0.8687446125420916,
+        "ae_train_mse": 0.032946787774562836,
+        "ae_val_mse": 0.03162160515785217
+      }
+    ]
+  },
+  "cv_summary": {
+    "Random Forest": {
+      "accuracy": {
+        "mean": 0.8614457831325302,
+        "sd": 0.005003318737525461
+      },
+      "precision": {
+        "mean": 0.867983906409761,
+        "sd": 0.0031621671329623373
+      },
+      "recall": {
+        "mean": 0.8525435073627843,
+        "sd": 0.007955344725382063
+      },
+      "f1": {
+        "mean": 0.8601854737890846,
+        "sd": 0.005444140028755743
+      },
+      "roc_auc": {
+        "mean": 0.9434971590960004,
+        "sd": 0.003683260242193715
+      }
+    },
+    "XGBoost": {
+      "accuracy": {
+        "mean": 0.894912985274431,
+        "sd": 0.006120930775827261
+      },
+      "precision": {
+        "mean": 0.8937920772697888,
+        "sd": 0.007717662130996407
+      },
+      "recall": {
+        "mean": 0.8963855421686746,
+        "sd": 0.005779660815240424
+      },
+      "f1": {
+        "mean": 0.8950748584702826,
+        "sd": 0.0059672723077410375
+      },
+      "roc_auc": {
+        "mean": 0.968011436643495,
+        "sd": 0.0028600588536547107
+      }
+    },
+    "MLP": {
+      "accuracy": {
+        "mean": 0.8227911646586346,
+        "sd": 0.005793790380021495
+      },
+      "precision": {
+        "mean": 0.8529974412201181,
+        "sd": 0.014671360204490438
+      },
+      "recall": {
+        "mean": 0.7808567603748326,
+        "sd": 0.025183174542794062
+      },
+      "f1": {
+        "mean": 0.8148681284904938,
+        "sd": 0.00901073152127976
+      },
+      "roc_auc": {
+        "mean": 0.916968061895059,
+        "sd": 0.002661867847550842
+      }
+    },
+    "AE-MLP": {
+      "accuracy": {
+        "mean": 0.7792838018741634,
+        "sd": 0.00942979622414147
+      },
+      "precision": {
+        "mean": 0.8420572488266724,
+        "sd": 0.013413940442082576
+      },
+      "recall": {
+        "mean": 0.6878848728246318,
+        "sd": 0.02003631948264449
+      },
+      "f1": {
+        "mean": 0.7569567394920662,
+        "sd": 0.012449342710580385
+      },
+      "roc_auc": {
+        "mean": 0.8670969688660936,
+        "sd": 0.008122750697693137
+      }
+    }
+  },
+  "cv_note": "sd is population SD (ddof=0) over 5 folds; AE-MLP CV row = ablation d=16 run (same folds).",
+  "wilcoxon_cv": {
+    "Random Forest vs XGBoost": {
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 0
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 0
+      },
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 0
+      }
+    },
+    "Random Forest vs MLP": {
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    },
+    "Random Forest vs AE-MLP": {
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    },
+    "XGBoost vs MLP": {
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    },
+    "XGBoost vs AE-MLP": {
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    },
+    "MLP vs AE-MLP": {
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    }
+  },
+  "ablation_folds": {
+    "8": [
+      {
+        "accuracy": 0.7754350736278447,
+        "precision": 0.8475506756756757,
+        "recall": 0.6716867469879518,
+        "f1": 0.7494398805078417,
+        "roc_auc": 0.85290083806892,
+        "ae_train_mse": 0.12023605406284332,
+        "ae_val_mse": 0.12586724758148193
+      },
+      {
+        "accuracy": 0.7533467202141901,
+        "precision": 0.8122937293729373,
+        "recall": 0.6589692101740294,
+        "f1": 0.7276422764227642,
+        "roc_auc": 0.8366322832606643,
+        "ae_train_mse": 0.13012820482254028,
+        "ae_val_mse": 0.1349256932735443
+      },
+      {
+        "accuracy": 0.7570281124497992,
+        "precision": 0.8298969072164949,
+        "recall": 0.6465863453815262,
+        "f1": 0.7268623024830699,
+        "roc_auc": 0.8359711716119274,
+        "ae_train_mse": 0.13898411393165588,
+        "ae_val_mse": 0.13727836310863495
+      },
+      {
+        "accuracy": 0.749330655957162,
+        "precision": 0.7726939970717424,
+        "recall": 0.7064926372155288,
+        "f1": 0.7381118881118881,
+        "roc_auc": 0.8366004177351978,
+        "ae_train_mse": 0.10718205571174622,
+        "ae_val_mse": 0.10571537166833878
+      },
+      {
+        "accuracy": 0.7556894243641231,
+        "precision": 0.8410714285714286,
+        "recall": 0.6305220883534136,
+        "f1": 0.720734506503443,
+        "roc_auc": 0.8395935370218043,
+        "ae_train_mse": 0.11377909779548645,
+        "ae_val_mse": 0.12133017182350159
+      }
+    ],
+    "16": [
+      {
+        "accuracy": 0.7961847389558233,
+        "precision": 0.8600488201790073,
+        "recall": 0.7074966532797858,
+        "f1": 0.7763496143958869,
+        "roc_auc": 0.881891185894851,
+        "ae_train_mse": 0.03832245618104935,
+        "ae_val_mse": 0.04802846163511276
+      },
+      {
+        "accuracy": 0.7806224899598394,
+        "precision": 0.8396111786148238,
+        "recall": 0.6937751004016064,
+        "f1": 0.759758108851017,
+        "roc_auc": 0.863963887679231,
+        "ae_train_mse": 0.0326099693775177,
+        "ae_val_mse": 0.047943662852048874
+      },
+      {
+        "accuracy": 0.7680722891566265,
+        "precision": 0.8500874125874126,
+        "recall": 0.6509370816599732,
+        "f1": 0.7373009855951478,
+        "roc_auc": 0.8582139244169897,
+        "ae_train_mse": 0.03663495182991028,
+        "ae_val_mse": 0.03335397690534592
+      },
+      {
+        "accuracy": 0.7739290495314591,
+        "precision": 0.8196017180788754,
+        "recall": 0.7024765729585006,
+        "f1": 0.7565327085961434,
+        "roc_auc": 0.8626712337973043,
+        "ae_train_mse": 0.03401411697268486,
+        "ae_val_mse": 0.0405941866338253
+      },
+      {
+        "accuracy": 0.7776104417670683,
+        "precision": 0.840937114673243,
+        "recall": 0.6847389558232931,
+        "f1": 0.7548422800221362,
+        "roc_auc": 0.8687446125420916,
+        "ae_train_mse": 0.032946787774562836,
+        "ae_val_mse": 0.03162160515785217
+      }
+    ],
+    "24": [
+      {
+        "accuracy": 0.7983601070950469,
+        "precision": 0.852510873863187,
+        "recall": 0.7215528781793842,
+        "f1": 0.781584194308501,
+        "roc_auc": 0.8851795513154805,
+        "ae_train_mse": 0.016449304297566414,
+        "ae_val_mse": 0.021619392558932304
+      },
+      {
+        "accuracy": 0.7863119143239625,
+        "precision": 0.798812434509256,
+        "recall": 0.7653949129852744,
+        "f1": 0.7817467099641087,
+        "roc_auc": 0.8782591320211681,
+        "ae_train_mse": 0.018327418714761734,
+        "ae_val_mse": 0.024623412638902664
+      },
+      {
+        "accuracy": 0.7796184738955824,
+        "precision": 0.8627876682587928,
+        "recall": 0.6649933065595717,
+        "f1": 0.751086751086751,
+        "roc_auc": 0.8707464843757,
+        "ae_train_mse": 0.0197770893573761,
+        "ae_val_mse": 0.014471764676272869
+      },
+      {
+        "accuracy": 0.7888219544846051,
+        "precision": 0.8505280259951259,
+        "recall": 0.7008032128514057,
+        "f1": 0.7684403669724771,
+        "roc_auc": 0.8756725921983337,
+        "ae_train_mse": 0.016096439212560654,
+        "ae_val_mse": 0.01650150492787361
+      },
+      {
+        "accuracy": 0.7888219544846051,
+        "precision": 0.8463081861958266,
+        "recall": 0.7058232931726908,
+        "f1": 0.7697080291970803,
+        "roc_auc": 0.8768436082572145,
+        "ae_train_mse": 0.015443610027432442,
+        "ae_val_mse": 0.02095232531428337
+      }
+    ],
+    "32": [
+      {
+        "accuracy": 0.8063922356091031,
+        "precision": 0.8547074777218132,
+        "recall": 0.7382864792503346,
+        "f1": 0.7922427724905728,
+        "roc_auc": 0.8972789305369627,
+        "ae_train_mse": 0.00753692677244544,
+        "ae_val_mse": 0.015623037703335285
+      },
+      {
+        "accuracy": 0.7920013386880856,
+        "precision": 0.815323455005421,
+        "recall": 0.7550200803212851,
+        "f1": 0.7840139009556907,
+        "roc_auc": 0.8858924094414249,
+        "ae_train_mse": 0.011302990838885307,
+        "ae_val_mse": 0.02292122133076191
+      },
+      {
+        "accuracy": 0.7908299866131191,
+        "precision": 0.8199558173784978,
+        "recall": 0.7453145917001339,
+        "f1": 0.7808555399719496,
+        "roc_auc": 0.8800531219030516,
+        "ae_train_mse": 0.012230689637362957,
+        "ae_val_mse": 0.010419242084026337
+      },
+      {
+        "accuracy": 0.7948460508701473,
+        "precision": 0.8324528301886792,
+        "recall": 0.7382864792503346,
+        "f1": 0.78254700248315,
+        "roc_auc": 0.8890670894197047,
+        "ae_train_mse": 0.010219166055321693,
+        "ae_val_mse": 0.012102843262255192
+      },
+      {
+        "accuracy": 0.7978580990629184,
+        "precision": 0.8683774834437086,
+        "recall": 0.7021419009370816,
+        "f1": 0.7764618800888231,
+        "roc_auc": 0.885426131119749,
+        "ae_train_mse": 0.008992745541036129,
+        "ae_val_mse": 0.016273710876703262
+      }
+    ],
+    "none": [
+      {
+        "accuracy": 0.8130856760374833,
+        "precision": 0.8427995602784902,
+        "recall": 0.7697456492637216,
+        "f1": 0.8046178065418926,
+        "roc_auc": 0.90783733998914
+      },
+      {
+        "accuracy": 0.8095716198125836,
+        "precision": 0.869408945686901,
+        "recall": 0.7285809906291834,
+        "f1": 0.7927895120174799,
+        "roc_auc": 0.9024641627643999
+      },
+      {
+        "accuracy": 0.8035475234270415,
+        "precision": 0.8281476121562952,
+        "recall": 0.7660642570281124,
+        "f1": 0.7958970792767733,
+        "roc_auc": 0.9010409666331546
+      },
+      {
+        "accuracy": 0.8084002677376171,
+        "precision": 0.8202989224887035,
+        "recall": 0.7898259705488622,
+        "f1": 0.8047740835464621,
+        "roc_auc": 0.9083156588872221
+      },
+      {
+        "accuracy": 0.8134203480589023,
+        "precision": 0.8717745136959111,
+        "recall": 0.7349397590361446,
+        "f1": 0.7975304158343925,
+        "roc_auc": 0.9093190589219887
+      }
+    ]
+  },
+  "ablation_summary": {
+    "8": {
+      "accuracy": {
+        "mean": 0.7581659973226238,
+        "sd": 0.009021506314693076
+      },
+      "precision": {
+        "mean": 0.8207013475816558,
+        "sd": 0.026817079194249957
+      },
+      "recall": {
+        "mean": 0.6628514056224899,
+        "sd": 0.025719365206895446
+      },
+      "f1": {
+        "mean": 0.7325581708058013,
+        "sd": 0.010121698172241915
+      },
+      "roc_auc": {
+        "mean": 0.8403396495397027,
+        "sd": 0.006405468909863482
+      },
+      "compression_ratio": 4.625,
+      "ae_val_mse": {
+        "mean": 0.12502336949110032,
+        "sd": 0.011272901170730787
+      }
+    },
+    "16": {
+      "accuracy": {
+        "mean": 0.7792838018741634,
+        "sd": 0.00942979622414147
+      },
+      "precision": {
+        "mean": 0.8420572488266724,
+        "sd": 0.013413940442082576
+      },
+      "recall": {
+        "mean": 0.6878848728246318,
+        "sd": 0.02003631948264449
+      },
+      "f1": {
+        "mean": 0.7569567394920662,
+        "sd": 0.012449342710580385
+      },
+      "roc_auc": {
+        "mean": 0.8670969688660936,
+        "sd": 0.008122750697693137
+      },
+      "compression_ratio": 2.3125,
+      "ae_val_mse": {
+        "mean": 0.040308378636837006,
+        "sd": 0.006954173849949868
+      }
+    },
+    "24": {
+      "accuracy": {
+        "mean": 0.7883868808567605,
+        "sd": 0.006017213083685917
+      },
+      "precision": {
+        "mean": 0.8421894377644377,
+        "sd": 0.0223556690633997
+      },
+      "recall": {
+        "mean": 0.7117135207496653,
+        "sd": 0.0326037201567388
+      },
+      "f1": {
+        "mean": 0.7705132103057836,
+        "sd": 0.011234683041839633
+      },
+      "roc_auc": {
+        "mean": 0.8773402736335794,
+        "sd": 0.0046648573387246
+      },
+      "compression_ratio": 1.5416666666666667,
+      "ae_val_mse": {
+        "mean": 0.019633680023252963,
+        "sd": 0.0036615625662029163
+      }
+    },
+    "32": {
+      "accuracy": {
+        "mean": 0.7963855421686747,
+        "sd": 0.005563412775730618
+      },
+      "precision": {
+        "mean": 0.838163412747624,
+        "sd": 0.02035871855423204
+      },
+      "recall": {
+        "mean": 0.735809906291834,
+        "sd": 0.017917428625546326
+      },
+      "f1": {
+        "mean": 0.7832242191980373,
+        "sd": 0.005172163855712701
+      },
+      "roc_auc": {
+        "mean": 0.8875435364841786,
+        "sd": 0.005664186569951985
+      },
+      "compression_ratio": 1.15625,
+      "ae_val_mse": {
+        "mean": 0.015468011051416397,
+        "sd": 0.004313651614924485
+      }
+    },
+    "none": {
+      "accuracy": {
+        "mean": 0.8096050870147256,
+        "sd": 0.0036004861600484224
+      },
+      "precision": {
+        "mean": 0.8464859108612602,
+        "sd": 0.02097913105437059
+      },
+      "recall": {
+        "mean": 0.7578313253012048,
+        "sd": 0.022860426458489656
+      },
+      "f1": {
+        "mean": 0.7991217794434002,
+        "sd": 0.004799658229393865
+      },
+      "roc_auc": {
+        "mean": 0.905795437439181,
+        "sd": 0.0033656848969858964
+      }
+    }
+  },
+  "wilcoxon_ablation": {
+    "d=8 vs d=16": {
+      "recall": {
+        "W": 1.0,
+        "p": 0.125,
+        "wins_b": 4
+      },
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      }
+    },
+    "d=16 vs d=24": {
+      "recall": {
+        "W": 1.0,
+        "p": 0.125,
+        "wins_b": 4
+      },
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      }
+    },
+    "d=24 vs d=32": {
+      "recall": {
+        "W": 3.0,
+        "p": 0.3125,
+        "wins_b": 3
+      },
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      }
+    },
+    "d=8 vs d=32": {
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      }
+    },
+    "d=32 vs d=none": {
+      "recall": {
+        "W": 2.0,
+        "p": 0.1875,
+        "wins_b": 4
+      },
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      }
+    },
+    "d=16 vs d=none": {
+      "recall": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "roc_auc": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      },
+      "f1": {
+        "W": 0.0,
+        "p": 0.0625,
+        "wins_b": 5
+      }
+    }
+  },
+  "reconstruction": {
+    "8": {
+      "per_feature_r2": {
+        "employee_seniority_years": 0.6215424521075866,
+        "is_contractor": 0.8882549534725492,
+        "employee_classification": 0.3632537944701473,
+        "has_foreign_citizenship": 0.8521982947168275,
+        "has_criminal_record": 0.9614356790838556,
+        "has_medical_history": 0.8241626160829755,
+        "risk_travel_indicator": NaN,
+        "num_print_commands": 0.7983824470043036,
+        "total_printed_pages": 0.9540877698911338,
+        "num_print_commands_off_hours": 0.9710078555262108,
+        "num_printed_pages_off_hours": 0.944183549547223,
+        "num_color_prints": 0.9220054580798492,
+        "num_bw_prints": 0.9219953577746974,
+        "ratio_color_prints": 0.8591091621588359,
+        "printed_from_other": 0.9364097101762416,
+        "print_campuses": 0.8888596664145274,
+        "num_burn_requests": 0.7750233753307785,
+        "max_request_classification": 0.8869533461781592,
+        "avg_request_classification": 0.8883379645789597,
+        "num_burn_requests_off_hours": 0.8851757138147658,
+        "total_burn_volume_mb": 0.9473838059052905,
+        "total_files_burned": 0.8609333689966949,
+        "burned_from_other": 0.9763250328503701,
+        "burn_campuses": 0.942539153576085,
+        "is_abroad": 0.9875975617356669,
+        "is_hostile_country_trip": 0.9684715953127293,
+        "hostility_country_level": 0.9640897497061344,
+        "is_official_trip": 0.9888146332569395,
+        "num_entries": 0.8822105192425922,
+        "num_exits": 0.8821672360097641,
+        "total_presence_minutes": 0.8772368272658306,
+        "entered_during_night_hours": 0.966615488096687,
+        "num_unique_campus": 0.7279228081591669,
+        "early_entry_flag": 0.9620029900960038,
+        "entry_during_weekend": 0.11208071303519385,
+        "first_entry_minutes": 0.7942549971896737,
+        "last_exit_minutes": 0.7759728634696639
+      },
+      "per_feature_mse": {
+        "employee_seniority_years": 0.38676693251378125,
+        "is_contractor": 0.11382566289326596,
+        "employee_classification": 0.6484266969587329,
+        "has_foreign_citizenship": 0.14172428246206506,
+        "has_criminal_record": 0.04032926395659743,
+        "has_medical_history": 0.1756140965421606,
+        "risk_travel_indicator": 0.019053013149322583,
+        "num_print_commands": 0.19610776030061414,
+        "total_printed_pages": 0.04461019259964132,
+        "num_print_commands_off_hours": 0.03201075124695652,
+        "num_printed_pages_off_hours": 0.0760312620764045,
+        "num_color_prints": 0.07335755225069654,
+        "num_bw_prints": 0.07552514199408349,
+        "ratio_color_prints": 0.14607172476342706,
+        "printed_from_other": 0.06454538634631639,
+        "print_campuses": 0.11295912890622806,
+        "num_burn_requests": 0.21707105511823663,
+        "max_request_classification": 0.11746333910879447,
+        "avg_request_classification": 0.11817275484859767,
+        "num_burn_requests_off_hours": 0.10460636561256867,
+        "total_burn_volume_mb": 0.06121152228886668,
+        "total_files_burned": 0.14134352349565965,
+        "burned_from_other": 0.02158016047132957,
+        "burn_campuses": 0.054847612113652855,
+        "is_abroad": 0.01193875332357514,
+        "is_hostile_country_trip": 0.028915634113648128,
+        "hostility_country_level": 0.035832109570528806,
+        "is_official_trip": 0.010163653516718761,
+        "num_entries": 0.12235979980991744,
+        "num_exits": 0.12240476246422169,
+        "total_presence_minutes": 0.12091481540005374,
+        "entered_during_night_hours": 0.03163008274697656,
+        "num_unique_campus": 0.2728605283274638,
+        "early_entry_flag": 0.04650597842961698,
+        "entry_during_weekend": 0.9279873026142564,
+        "first_entry_minutes": 0.2065267739987833,
+        "last_exit_minutes": 0.22401591494246634
+      },
+      "test_metrics": {
+        "accuracy": 0.7491633199464525,
+        "precision": 0.8367254635911352,
+        "recall": 0.6191432396251674,
+        "f1": 0.7116753221773418,
+        "roc_auc": 0.8345605200812173
+      }
+    },
+    "16": {
+      "per_feature_r2": {
+        "employee_seniority_years": 0.9594357375725384,
+        "is_contractor": 0.9656879857328081,
+        "employee_classification": 0.9494605762878543,
+        "has_foreign_citizenship": 0.9887781493410691,
+        "has_criminal_record": 0.992778371528172,
+        "has_medical_history": 0.9508810425818669,
+        "risk_travel_indicator": NaN,
+        "num_print_commands": 0.9561354471608666,
+        "total_printed_pages": 0.9847021142607104,
+        "num_print_commands_off_hours": 0.9746922787177075,
+        "num_printed_pages_off_hours": 0.9847963686291568,
+        "num_color_prints": 0.9664292706086851,
+        "num_bw_prints": 0.9683417451913979,
+        "ratio_color_prints": 0.9276621648275214,
+        "printed_from_other": 0.9917697908925739,
+        "print_campuses": 0.9160825755532391,
+        "num_burn_requests": 0.9459444517686796,
+        "max_request_classification": 0.956821050788084,
+        "avg_request_classification": 0.959697223072657,
+        "num_burn_requests_off_hours": 0.9648908093608275,
+        "total_burn_volume_mb": 0.9364606616382782,
+        "total_files_burned": 0.8770248106828814,
+        "burned_from_other": 0.9901132964950221,
+        "burn_campuses": 0.9311512653157836,
+        "is_abroad": 0.9921638273150468,
+        "is_hostile_country_trip": 0.9609605975666445,
+        "hostility_country_level": 0.9570779241369628,
+        "is_official_trip": 0.9922411384510118,
+        "num_entries": 0.9808415678910509,
+        "num_exits": 0.9800223092599042,
+        "total_presence_minutes": 0.9662546959931452,
+        "entered_during_night_hours": 0.9874555208233182,
+        "num_unique_campus": 0.9385811495160691,
+        "early_entry_flag": 0.9559267053894753,
+        "entry_during_weekend": 0.9902758629305005,
+        "first_entry_minutes": 0.9716001237398124,
+        "last_exit_minutes": 0.9513302307830298
+      },
+      "per_feature_mse": {
+        "employee_seniority_years": 0.04145488823283642,
+        "is_contractor": 0.03495088051358852,
+        "employee_classification": 0.05146652041152691,
+        "has_foreign_citizenship": 0.010760422076906232,
+        "has_criminal_record": 0.007552135080249863,
+        "has_medical_history": 0.049056583633823855,
+        "risk_travel_indicator": 0.048513013142312454,
+        "num_print_commands": 0.04266582490490796,
+        "total_printed_pages": 0.01486404880744901,
+        "num_print_commands_off_hours": 0.027942712941678962,
+        "num_printed_pages_off_hours": 0.020709867286305028,
+        "num_color_prints": 0.031574857352692734,
+        "num_bw_prints": 0.030651947390497453,
+        "ratio_color_prints": 0.07499786722262813,
+        "printed_from_other": 0.008353823013263244,
+        "print_campuses": 0.08529072083691656,
+        "num_burn_requests": 0.052156062465687505,
+        "max_request_classification": 0.04486593262312734,
+        "avg_request_classification": 0.04265272578628993,
+        "num_burn_requests_off_hours": 0.031984913247690046,
+        "total_burn_volume_mb": 0.07391906034380838,
+        "total_files_burned": 0.12498862189459554,
+        "burned_from_other": 0.009011908942531085,
+        "burn_campuses": 0.06571759605866262,
+        "is_abroad": 0.007543204867678082,
+        "is_hostile_country_trip": 0.03580419269466355,
+        "hostility_country_level": 0.042828677403611036,
+        "is_official_trip": 0.0070501381205968815,
+        "num_entries": 0.01990179345769359,
+        "num_exits": 0.02075283993022296,
+        "total_presence_minutes": 0.03323722508738857,
+        "entered_during_night_hours": 0.011885239344679211,
+        "num_unique_campus": 0.06159568128046136,
+        "early_entry_flag": 0.05394297324073512,
+        "entry_during_weekend": 0.010162945958998816,
+        "first_entry_minutes": 0.02850778753245521,
+        "last_exit_minutes": 0.048667331333326576
+      },
+      "test_metrics": {
+        "accuracy": 0.785809906291834,
+        "precision": 0.8829596412556053,
+        "recall": 0.6589692101740294,
+        "f1": 0.7546952855500192,
+        "roc_auc": 0.8723708421369547
+      }
+    },
+    "24": {
+      "per_feature_r2": {
+        "employee_seniority_years": 0.9934615048853114,
+        "is_contractor": 0.9941544611957471,
+        "employee_classification": 0.9942984638193846,
+        "has_foreign_citizenship": 0.9924518896267317,
+        "has_criminal_record": 0.9974844737376043,
+        "has_medical_history": 0.9925607263990828,
+        "risk_travel_indicator": NaN,
+        "num_print_commands": 0.9187322034477351,
+        "total_printed_pages": 0.9919870558062864,
+        "num_print_commands_off_hours": 0.9822386546695953,
+        "num_printed_pages_off_hours": 0.9953708452144823,
+        "num_color_prints": 0.9670969563774684,
+        "num_bw_prints": 0.9805046737588576,
+        "ratio_color_prints": 0.9345431658151653,
+        "printed_from_other": 0.9727786156039188,
+        "print_campuses": 0.9415341780201333,
+        "num_burn_requests": 0.9780358334460486,
+        "max_request_classification": 0.9672172037923497,
+        "avg_request_classification": 0.9754665763487826,
+        "num_burn_requests_off_hours": 0.9964488729270271,
+        "total_burn_volume_mb": 0.9935602516909308,
+        "total_files_burned": 0.8824693275891772,
+        "burned_from_other": 0.9824232499694957,
+        "burn_campuses": 0.941092557433214,
+        "is_abroad": 0.9923533552231617,
+        "is_hostile_country_trip": 0.9940398831187534,
+        "hostility_country_level": 0.9940409484314638,
+        "is_official_trip": 0.9984167899385346,
+        "num_entries": 0.9949382928791808,
+        "num_exits": 0.9947182284536557,
+        "total_presence_minutes": 0.9235166755824168,
+        "entered_during_night_hours": 0.9956302162438718,
+        "num_unique_campus": 0.9659110210700746,
+        "early_entry_flag": 0.9895051198625184,
+        "entry_during_weekend": 0.9929337935799778,
+        "first_entry_minutes": 0.9938230768635083,
+        "last_exit_minutes": 0.9859157672441826
+      },
+      "per_feature_mse": {
+        "employee_seniority_years": 0.00668205380721684,
+        "is_contractor": 0.00595437874017034,
+        "employee_classification": 0.005806125330752054,
+        "has_foreign_citizenship": 0.007237741435705255,
+        "has_criminal_record": 0.0026306523806423096,
+        "has_medical_history": 0.007429826827789448,
+        "risk_travel_indicator": 0.020186284266193143,
+        "num_print_commands": 0.07904691496166917,
+        "total_printed_pages": 0.00778570291454237,
+        "num_print_commands_off_hours": 0.01961062272219598,
+        "num_printed_pages_off_hours": 0.0063056765135524545,
+        "num_color_prints": 0.030946867336151457,
+        "num_bw_prints": 0.018875636636221303,
+        "ratio_color_prints": 0.06786383567192411,
+        "printed_from_other": 0.027630236905606974,
+        "print_campuses": 0.059422606614306636,
+        "num_burn_requests": 0.021192356386664127,
+        "max_request_classification": 0.03406360628721024,
+        "avg_request_classification": 0.025963903020397677,
+        "num_burn_requests_off_hours": 0.0032351213255777393,
+        "total_burn_volume_mb": 0.00749173907268445,
+        "total_files_burned": 0.11945496369265607,
+        "burned_from_other": 0.01602152534469974,
+        "burn_campuses": 0.05622841920347453,
+        "is_abroad": 0.007360762762771691,
+        "is_hostile_country_trip": 0.005466199787846788,
+        "hostility_country_level": 0.005946084669220277,
+        "is_official_trip": 0.0014385937339874188,
+        "num_entries": 0.005258105104270295,
+        "num_exits": 0.00548670819241865,
+        "total_presence_minutes": 0.07533176967623666,
+        "entered_during_night_hours": 0.0041401420572817135,
+        "num_unique_campus": 0.03418712438933391,
+        "early_entry_flag": 0.012845080982117056,
+        "entry_during_weekend": 0.0073850742198055905,
+        "first_entry_minutes": 0.0062003936484140015,
+        "last_exit_minutes": 0.014083527272285859
+      },
+      "test_metrics": {
+        "accuracy": 0.7896586345381527,
+        "precision": 0.8997690531177829,
+        "recall": 0.6519410977242303,
+        "f1": 0.7560644284882593,
+        "roc_auc": 0.8701287188020265
+      }
+    },
+    "32": {
+      "per_feature_r2": {
+        "employee_seniority_years": 0.9930992888089082,
+        "is_contractor": 0.9972566920198891,
+        "employee_classification": 0.997858798823924,
+        "has_foreign_citizenship": 0.9930022339606689,
+        "has_criminal_record": 0.9967884642220919,
+        "has_medical_history": 0.9944428913123795,
+        "risk_travel_indicator": NaN,
+        "num_print_commands": 0.9977992455341431,
+        "total_printed_pages": 0.9944945554809654,
+        "num_print_commands_off_hours": 0.9984128119721061,
+        "num_printed_pages_off_hours": 0.9983592198295148,
+        "num_color_prints": 0.9965480357699248,
+        "num_bw_prints": 0.9951896266188361,
+        "ratio_color_prints": 0.9976240305513906,
+        "printed_from_other": 0.9975580472371597,
+        "print_campuses": 0.99689235098872,
+        "num_burn_requests": 0.9959670099854306,
+        "max_request_classification": 0.9801090132444308,
+        "avg_request_classification": 0.9888081872582128,
+        "num_burn_requests_off_hours": 0.9977218296910495,
+        "total_burn_volume_mb": 0.9966092849963317,
+        "total_files_burned": 0.9939255595021925,
+        "burned_from_other": 0.9830104160034553,
+        "burn_campuses": 0.9478084039377571,
+        "is_abroad": 0.9973011742493706,
+        "is_hostile_country_trip": 0.9632513730369551,
+        "hostility_country_level": 0.9678693487882521,
+        "is_official_trip": 0.9966418697238831,
+        "num_entries": 0.996235341005612,
+        "num_exits": 0.9962353407768012,
+        "total_presence_minutes": 0.9981423684397572,
+        "entered_during_night_hours": 0.988705773865584,
+        "num_unique_campus": 0.9965901837054628,
+        "early_entry_flag": 0.9823512353325778,
+        "entry_during_weekend": 0.9989350731816253,
+        "first_entry_minutes": 0.9980105014436607,
+        "last_exit_minutes": 0.9966256279141734
+      },
+      "per_feature_mse": {
+        "employee_seniority_years": 0.007052222671750876,
+        "is_contractor": 0.002794386499090195,
+        "employee_classification": 0.002180479434458096,
+        "has_foreign_citizenship": 0.006710026578255703,
+        "has_criminal_record": 0.003358515617970965,
+        "has_medical_history": 0.005550051984529027,
+        "risk_travel_indicator": 0.0038434151757032174,
+        "num_print_commands": 0.0021406123765422974,
+        "total_printed_pages": 0.005349314109953109,
+        "num_print_commands_off_hours": 0.0017524430174177717,
+        "num_printed_pages_off_hours": 0.002235014697996159,
+        "num_color_prints": 0.003246735478420106,
+        "num_bw_prints": 0.004657468097957782,
+        "ratio_color_prints": 0.002463339424064209,
+        "printed_from_other": 0.0024786297554834397,
+        "print_campuses": 0.0031585052333005783,
+        "num_burn_requests": 0.003891272700135097,
+        "max_request_classification": 0.02066811925419909,
+        "avg_request_classification": 0.01184437788958135,
+        "num_burn_requests_off_hours": 0.0020754417395752707,
+        "total_burn_volume_mb": 0.003944618773616407,
+        "total_files_burned": 0.006173895326510291,
+        "burned_from_other": 0.015486312891982119,
+        "burn_campuses": 0.049817999465161904,
+        "is_abroad": 0.002597925844366993,
+        "is_hostile_country_trip": 0.03370325463601311,
+        "hostility_country_level": 0.032060734897981634,
+        "is_official_trip": 0.003051386098862626,
+        "num_entries": 0.003910730550333554,
+        "num_exits": 0.003910730788022339,
+        "total_presence_minutes": 0.0018296625297755157,
+        "entered_during_night_hours": 0.010700689835731574,
+        "num_unique_campus": 0.0034196334846447107,
+        "early_entry_flag": 0.021600990999194318,
+        "entry_during_weekend": 0.0011129824300170927,
+        "first_entry_minutes": 0.0019970580723887364,
+        "last_exit_minutes": 0.0033742030624955266
+      },
+      "test_metrics": {
+        "accuracy": 0.7914993306559571,
+        "precision": 0.8891867739052726,
+        "recall": 0.6659973226238286,
+        "f1": 0.7615767317259855,
+        "roc_auc": 0.8874910059694379
+      }
+    }
+  },
+  "config": {
+    "n_shap": 500,
+    "n_lime": 100,
+    "n_background": 50,
+    "perm_max_evals": 300,
+    "lime_samples": 2000,
+    "explainers": {
+      "Random Forest": "TreeExplainer (path-dependent), P(malicious)",
+      "XGBoost": "TreeExplainer (path-dependent), log-odds",
+      "MLP": "PermutationExplainer, P(malicious)",
+      "AE-MLP": "PermutationExplainer on raw 37 inputs through scaler+encoder+MLP, P(malicious)"
+    }
+  },
+  "shap_global": {
+    "Random Forest": {
+      "employee_seniority_years": 0.05134710391485256,
+      "is_contractor": 0.011784750881887754,
+      "employee_classification": 0.037366007771458674,
+      "has_foreign_citizenship": 0.01821973658911714,
+      "has_criminal_record": 0.0060277840401841845,
+      "has_medical_history": 0.008217444877286007,
+      "risk_travel_indicator": 0.0,
+      "num_print_commands": 0.02110165471188608,
+      "total_printed_pages": 0.031852604277739754,
+      "num_print_commands_off_hours": 0.002293250710716304,
+      "num_printed_pages_off_hours": 0.00909530984223044,
+      "num_color_prints": 0.008392506570998,
+      "num_bw_prints": 0.04502675913920722,
+      "ratio_color_prints": 0.014024306496845482,
+      "printed_from_other": 0.009822305637346223,
+      "print_campuses": 0.014569615129934484,
+      "num_burn_requests": 0.004265604897674852,
+      "max_request_classification": 0.02810975122896743,
+      "avg_request_classification": 0.023860674909767298,
+      "num_burn_requests_off_hours": 0.0025204265452829196,
+      "total_burn_volume_mb": 0.007452738832863388,
+      "total_files_burned": 0.04859614447586277,
+      "burned_from_other": 0.0030653402480704146,
+      "burn_campuses": 0.011283038837286955,
+      "is_abroad": 0.0017012246563118845,
+      "is_hostile_country_trip": 0.002074110834259686,
+      "hostility_country_level": 0.002478746753265031,
+      "is_official_trip": 0.0011918869428389379,
+      "num_entries": 0.01582343560401935,
+      "num_exits": 0.014169415327959355,
+      "total_presence_minutes": 0.007412127115153725,
+      "entered_during_night_hours": 0.0001129075231231705,
+      "num_unique_campus": 0.02982931717777242,
+      "early_entry_flag": 0.00016206555805309896,
+      "entry_during_weekend": 0.026449563195166167,
+      "first_entry_minutes": 0.006352774571489934,
+      "last_exit_minutes": 0.0069928349844620595
+    },
+    "XGBoost": {
+      "employee_seniority_years": 1.0282702445983887,
+      "is_contractor": 0.22616219520568848,
+      "employee_classification": 0.6463305950164795,
+      "has_foreign_citizenship": 0.2547532916069031,
+      "has_criminal_record": 0.10320942103862762,
+      "has_medical_history": 0.18053953349590302,
+      "risk_travel_indicator": 0.0,
+      "num_print_commands": 0.5211822986602783,
+      "total_printed_pages": 0.28320565819740295,
+      "num_print_commands_off_hours": 0.04789728298783302,
+      "num_printed_pages_off_hours": 0.11560820043087006,
+      "num_color_prints": 0.06937216967344284,
+      "num_bw_prints": 0.47293391823768616,
+      "ratio_color_prints": 0.21194645762443542,
+      "printed_from_other": 0.11988727003335953,
+      "print_campuses": 0.047359805554151535,
+      "num_burn_requests": 0.05920135974884033,
+      "max_request_classification": 0.16315947473049164,
+      "avg_request_classification": 0.20262834429740906,
+      "num_burn_requests_off_hours": 0.05168125405907631,
+      "total_burn_volume_mb": 0.13277044892311096,
+      "total_files_burned": 0.917335569858551,
+      "burned_from_other": 0.0631905123591423,
+      "burn_campuses": 0.0022294337395578623,
+      "is_abroad": 0.018446099013090134,
+      "is_hostile_country_trip": 0.02754492498934269,
+      "hostility_country_level": 0.01501946710050106,
+      "is_official_trip": 0.02965722419321537,
+      "num_entries": 0.2509644031524658,
+      "num_exits": 0.0,
+      "total_presence_minutes": 0.17596465349197388,
+      "entered_during_night_hours": 0.0024245642125606537,
+      "num_unique_campus": 0.29960331320762634,
+      "early_entry_flag": 0.0011642341269180179,
+      "entry_during_weekend": 0.17956362664699554,
+      "first_entry_minutes": 0.21428705751895905,
+      "last_exit_minutes": 0.18352237343788147
+    },
+    "MLP": {
+      "employee_seniority_years": 0.03873956550861475,
+      "is_contractor": 0.018552020868463404,
+      "employee_classification": 0.03976028961128173,
+      "has_foreign_citizenship": 0.01821293983876224,
+      "has_criminal_record": 0.011870958434027272,
+      "has_medical_history": 0.017658989090371863,
+      "risk_travel_indicator": 0.0,
+      "num_print_commands": 0.05285001807494697,
+      "total_printed_pages": 0.02712584498675235,
+      "num_print_commands_off_hours": 0.006962386354670446,
+      "num_printed_pages_off_hours": 0.007485338990689916,
+      "num_color_prints": 0.011591336984339845,
+      "num_bw_prints": 0.05996424429994591,
+      "ratio_color_prints": 0.018372928497056445,
+      "printed_from_other": 0.02238821764749523,
+      "print_campuses": 0.056695906010526806,
+      "num_burn_requests": 0.010973175431106784,
+      "max_request_classification": 0.03414594434351999,
+      "avg_request_classification": 0.012133374441475985,
+      "num_burn_requests_off_hours": 0.00573539646524007,
+      "total_burn_volume_mb": 0.012993253647950731,
+      "total_files_burned": 0.050816988459499134,
+      "burned_from_other": 0.01590637917379966,
+      "burn_campuses": 0.02145544445814179,
+      "is_abroad": 0.011022785215074889,
+      "is_hostile_country_trip": 0.0012666366844183228,
+      "hostility_country_level": 0.0009992354467825279,
+      "is_official_trip": 0.010439793548576208,
+      "num_entries": 0.06871674248104082,
+      "num_exits": 0.06313314692555218,
+      "total_presence_minutes": 0.13561335164350308,
+      "entered_during_night_hours": 0.000670968242229479,
+      "num_unique_campus": 0.2618390661261887,
+      "early_entry_flag": 0.0011677248815158475,
+      "entry_during_weekend": 0.01244204254161393,
+      "first_entry_minutes": 0.02713098560304801,
+      "last_exit_minutes": 0.04544198896729457
+    },
+    "AE-MLP": {
+      "employee_seniority_years": 0.0203246719689791,
+      "is_contractor": 0.012650976450456326,
+      "employee_classification": 0.025249487711996362,
+      "has_foreign_citizenship": 0.024087700870644588,
+      "has_criminal_record": 0.010276386048001471,
+      "has_medical_history": 0.010923648308225025,
+      "risk_travel_indicator": 0.0,
+      "num_print_commands": 0.05031728880186654,
+      "total_printed_pages": 0.034772406779914534,
+      "num_print_commands_off_hours": 0.004343435821519374,
+      "num_printed_pages_off_hours": 0.007723080202947907,
+      "num_color_prints": 0.008726935581975443,
+      "num_bw_prints": 0.061385610718675564,
+      "ratio_color_prints": 0.020865789920278748,
+      "printed_from_other": 0.022638951283140665,
+      "print_campuses": 0.016363038360293666,
+      "num_burn_requests": 0.008740875306163803,
+      "max_request_classification": 0.02043392009397114,
+      "avg_request_classification": 0.022864855419938223,
+      "num_burn_requests_off_hours": 0.0083950486874488,
+      "total_burn_volume_mb": 0.010530009255703281,
+      "total_files_burned": 0.013848693249400239,
+      "burned_from_other": 0.02287839818208751,
+      "burn_campuses": 0.01672358529666576,
+      "is_abroad": 0.00949120475836715,
+      "is_hostile_country_trip": 0.0009695526838256048,
+      "hostility_country_level": 0.0016434423385023546,
+      "is_official_trip": 0.010734165169933398,
+      "num_entries": 0.008138806170807505,
+      "num_exits": 0.04196325526451457,
+      "total_presence_minutes": 0.01422579787227353,
+      "entered_during_night_hours": 0.000918832557842543,
+      "num_unique_campus": 0.06784454138291558,
+      "early_entry_flag": 0.001393637228585212,
+      "entry_during_weekend": 0.020805696516026033,
+      "first_entry_minutes": 0.00798639629638974,
+      "last_exit_minutes": 0.00921631719127837
+    }
+  },
+  "cross_model_shap": {
+    "Random Forest vs XGBoost": {
+      "top10_overlap": 0.7,
+      "top5_overlap": 0.8,
+      "spearman": 0.7830004162886322,
+      "kendall": 0.6386177610079051
+    },
+    "Random Forest vs MLP": {
+      "top10_overlap": 0.5,
+      "top5_overlap": 0.2,
+      "spearman": 0.7396870554765291,
+      "kendall": 0.5525525525525525
+    },
+    "Random Forest vs AE-MLP": {
+      "top10_overlap": 0.6,
+      "top5_overlap": 0.4,
+      "spearman": 0.7629208155523944,
+      "kendall": 0.5765765765765766
+    },
+    "XGBoost vs MLP": {
+      "top10_overlap": 0.6,
+      "top5_overlap": 0.2,
+      "spearman": 0.6317349308708737,
+      "kendall": 0.5093915787804232
+    },
+    "XGBoost vs AE-MLP": {
+      "top10_overlap": 0.6,
+      "top5_overlap": 0.4,
+      "spearman": 0.5563392813993264,
+      "kendall": 0.4252442973299698
+    },
+    "MLP vs AE-MLP": {
+      "top10_overlap": 0.5,
+      "top5_overlap": 0.6,
+      "spearman": 0.6889521100047415,
+      "kendall": 0.5495495495495495
+    }
+  },
+  "shap_vs_lime": {
+    "Random Forest": {
+      "local_mean": {
+        "top10_overlap": 0.419,
+        "top5_overlap": 0.264,
+        "spearman": 0.18687194090666612,
+        "kendall": 0.12896560032434315
+      },
+      "local_sd": {
+        "top10_overlap": 0.12465552534885889,
+        "top5_overlap": 0.17861690849412887,
+        "spearman": 0.161670141261594,
+        "kendall": 0.10964464098996604
+      },
+      "global_same_instances": {
+        "top10_overlap": 0.7,
+        "top5_overlap": 0.4,
+        "spearman": 0.15528686581318157,
+        "kendall": 0.07507507507507508
+      },
+      "lime_global": {
+        "employee_seniority_years": 0.010724415245781447,
+        "is_contractor": 0.009171440222851324,
+        "employee_classification": 0.008751450531860204,
+        "has_foreign_citizenship": 0.007388285300774549,
+        "has_criminal_record": 0.028680011014782795,
+        "has_medical_history": 0.00859008658651233,
+        "risk_travel_indicator": 0.0065322131173276374,
+        "num_print_commands": 0.017967861539882248,
+        "total_printed_pages": 0.08280276882598679,
+        "num_print_commands_off_hours": 0.03703446592391912,
+        "num_printed_pages_off_hours": 0.1964006699873443,
+        "num_color_prints": 0.021106716396821004,
+        "num_bw_prints": 0.1407725979524311,
+        "ratio_color_prints": 0.024255856773913797,
+        "printed_from_other": 0.046794665151268816,
+        "print_campuses": 0.011978284677735162,
+        "num_burn_requests": 0.008565665476561722,
+        "max_request_classification": 0.09634918777273978,
+        "avg_request_classification": 0.07313342090662026,
+        "num_burn_requests_off_hours": 0.033733267907036735,
+        "total_burn_volume_mb": 0.006123896942507551,
+        "total_files_burned": 0.10318597637132466,
+        "burned_from_other": 0.09058917526061445,
+        "burn_campuses": 0.027890960816148405,
+        "is_abroad": 0.028378545251999628,
+        "is_hostile_country_trip": 0.04339977713020863,
+        "hostility_country_level": 0.040326901861348734,
+        "is_official_trip": 0.030484768901842384,
+        "num_entries": 0.029940857791964516,
+        "num_exits": 0.027716060285631054,
+        "total_presence_minutes": 0.008177794149316438,
+        "entered_during_night_hours": 0.042147740911526135,
+        "num_unique_campus": 0.061937584404114,
+        "early_entry_flag": 0.03548556528206523,
+        "entry_during_weekend": 0.13838277915342567,
+        "first_entry_minutes": 0.008544575685911973,
+        "last_exit_minutes": 0.007943801871001051
+      }
+    },
+    "XGBoost": {
+      "local_mean": {
+        "top10_overlap": 0.24800000000000005,
+        "top5_overlap": 0.17199999999999996,
+        "spearman": 0.10940168580662377,
+        "kendall": 0.07481899829561574
+      },
+      "local_sd": {
+        "top10_overlap": 0.08182909018191513,
+        "top5_overlap": 0.135705563629499,
+        "spearman": 0.11690633459980221,
+        "kendall": 0.08387954105476556
+      },
+      "global_same_instances": {
+        "top10_overlap": 0.4,
+        "top5_overlap": 0.4,
+        "spearman": 0.08926560385546405,
+        "kendall": 0.07062361121734481
+      },
+      "lime_global": {
+        "employee_seniority_years": 0.0550740817291521,
+        "is_contractor": 0.08777688194384117,
+        "employee_classification": 0.03211543154571822,
+        "has_foreign_citizenship": 0.02592746385786597,
+        "has_criminal_record": 0.088832636255168,
+        "has_medical_history": 0.022325916192572424,
+        "risk_travel_indicator": 0.02396324790472648,
+        "num_print_commands": 0.034567662997614546,
+        "total_printed_pages": 0.05649427077200964,
+        "num_print_commands_off_hours": 0.06870215066541038,
+        "num_printed_pages_off_hours": 0.3760228162300813,
+        "num_color_prints": 0.017737108590807647,
+        "num_bw_prints": 0.1128790718690353,
+        "ratio_color_prints": 0.03467917704529914,
+        "printed_from_other": 0.07374579946251458,
+        "print_campuses": 0.012393084300210546,
+        "num_burn_requests": 0.03860604670033302,
+        "max_request_classification": 0.05428292778644137,
+        "avg_request_classification": 0.0791650348625269,
+        "num_burn_requests_off_hours": 0.04366294870118245,
+        "total_burn_volume_mb": 0.015069735579879583,
+        "total_files_burned": 0.2584284194730077,
+        "burned_from_other": 0.22702036022449223,
+        "burn_campuses": 0.013471283814635433,
+        "is_abroad": 0.05514934833853299,
+        "is_hostile_country_trip": 0.10531842932802679,
+        "hostility_country_level": 0.0775492743113541,
+        "is_official_trip": 0.047548751073144296,
+        "num_entries": 0.023006571380076793,
+        "num_exits": 0.011104939524294921,
+        "total_presence_minutes": 0.013541253474683955,
+        "entered_during_night_hours": 0.0934387175180996,
+        "num_unique_campus": 0.08502465479607901,
+        "early_entry_flag": 0.07141168686374916,
+        "entry_during_weekend": 0.12145425647531599,
+        "first_entry_minutes": 0.019091327466828588,
+        "last_exit_minutes": 0.028580047567256253
+      }
+    },
+    "MLP": {
+      "local_mean": {
+        "top10_overlap": 0.111,
+        "top5_overlap": 0.068,
+        "spearman": -0.24521078761111814,
+        "kendall": -0.1677539715049835
+      },
+      "local_sd": {
+        "top10_overlap": 0.09369631796394137,
+        "top5_overlap": 0.124,
+        "spearman": 0.10597965915396386,
+        "kendall": 0.07714167929240244
+      },
+      "global_same_instances": {
+        "top10_overlap": 0.1,
+        "top5_overlap": 0.2,
+        "spearman": -0.3441730408649753,
+        "kendall": -0.2269353881661241
+      },
+      "lime_global": {
+        "employee_seniority_years": 0.016892120582094047,
+        "is_contractor": 0.11275066818126593,
+        "employee_classification": 0.03592939575597545,
+        "has_foreign_citizenship": 0.021779801443363177,
+        "has_criminal_record": 0.2664508098741162,
+        "has_medical_history": 0.09570312610386367,
+        "risk_travel_indicator": 0.03547558524040602,
+        "num_print_commands": 0.060717672776226445,
+        "total_printed_pages": 0.06792304775225937,
+        "num_print_commands_off_hours": 0.2036256391829583,
+        "num_printed_pages_off_hours": 0.28558040169046284,
+        "num_color_prints": 0.04055048903522021,
+        "num_bw_prints": 0.13109356214992016,
+        "ratio_color_prints": 0.024663926894250374,
+        "printed_from_other": 0.1452542596105867,
+        "print_campuses": 0.050709237342517206,
+        "num_burn_requests": 0.03840797458503778,
+        "max_request_classification": 0.25498953912421657,
+        "avg_request_classification": 0.03196639016142714,
+        "num_burn_requests_off_hours": 0.2851218179772183,
+        "total_burn_volume_mb": 0.016738182156221876,
+        "total_files_burned": 0.3229786215188383,
+        "burned_from_other": 0.4166679160151322,
+        "burn_campuses": 0.07391407798952285,
+        "is_abroad": 0.29455410422478584,
+        "is_hostile_country_trip": 0.3366687828850776,
+        "hostility_country_level": 0.27025493143851476,
+        "is_official_trip": 0.19970302394001663,
+        "num_entries": 0.01880057861453184,
+        "num_exits": 0.029961687078697175,
+        "total_presence_minutes": 0.09771132570160028,
+        "entered_during_night_hours": 0.253540814014263,
+        "num_unique_campus": 0.1680075470153362,
+        "early_entry_flag": 0.14265977892030152,
+        "entry_during_weekend": 0.1346689393240509,
+        "first_entry_minutes": 0.03129659663516132,
+        "last_exit_minutes": 0.06064368195860617
+      }
+    },
+    "AE-MLP": {
+      "local_mean": {
+        "top10_overlap": 0.171,
+        "top5_overlap": 0.04,
+        "spearman": -0.14675831959360064,
+        "kendall": -0.10352011674129445
+      },
+      "local_sd": {
+        "top10_overlap": 0.09725739046468396,
+        "top5_overlap": 0.08485281374238571,
+        "spearman": 0.11185535900568105,
+        "kendall": 0.08337322590582644
+      },
+      "global_same_instances": {
+        "top10_overlap": 0.2,
+        "top5_overlap": 0.0,
+        "spearman": -0.267505529003329,
+        "kendall": -0.17852250535735098
+      },
+      "lime_global": {
+        "employee_seniority_years": 0.011327331516669719,
+        "is_contractor": 0.10209303709120288,
+        "employee_classification": 0.013287217887181936,
+        "has_foreign_citizenship": 0.03225736854071053,
+        "has_criminal_record": 0.22873397505096868,
+        "has_medical_history": 0.03993823708083616,
+        "risk_travel_indicator": 0.022551876879718585,
+        "num_print_commands": 0.022040279324493706,
+        "total_printed_pages": 0.12066141241170981,
+        "num_print_commands_off_hours": 0.19504234101279094,
+        "num_printed_pages_off_hours": 0.2903837588379227,
+        "num_color_prints": 0.03303048951238616,
+        "num_bw_prints": 0.17948062672835838,
+        "ratio_color_prints": 0.022962257862830092,
+        "printed_from_other": 0.2541361199032327,
+        "print_campuses": 0.019940419141666707,
+        "num_burn_requests": 0.04834111276047113,
+        "max_request_classification": 0.015319998828409289,
+        "avg_request_classification": 0.02306697982594498,
+        "num_burn_requests_off_hours": 0.030589664037816752,
+        "total_burn_volume_mb": 0.08101776039404075,
+        "total_files_burned": 0.015002749660386923,
+        "burned_from_other": 0.46558731027337635,
+        "burn_campuses": 0.06856109998375862,
+        "is_abroad": 0.3558273097547903,
+        "is_hostile_country_trip": 0.35300590586240704,
+        "hostility_country_level": 0.214335717519494,
+        "is_official_trip": 0.2035812837572159,
+        "num_entries": 0.012174908363780441,
+        "num_exits": 0.018203820905096358,
+        "total_presence_minutes": 0.011247782054957377,
+        "entered_during_night_hours": 0.21755890817175963,
+        "num_unique_campus": 0.07675026150408294,
+        "early_entry_flag": 0.07203096142729264,
+        "entry_during_weekend": 0.13970271941048323,
+        "first_entry_minutes": 0.040676976742040356,
+        "last_exit_minutes": 0.026347643235949448
+      }
+    }
+  },
+  "cases": [
+    {
+      "test_index": 4916,
+      "p_xgb": 0.8722458481788635,
+      "p_ae": 0.4448552131652832,
+      "shap_top5_XGBoost": [
+        [
+          "employee_seniority_years",
+          1.0747374296188354
+        ],
+        [
+          "first_entry_minutes",
+          0.7388027310371399
+        ],
+        [
+          "last_exit_minutes",
+          0.5257897973060608
+        ],
+        [
+          "num_print_commands",
+          0.40104809403419495
+        ],
+        [
+          "num_bw_prints",
+          -0.26427289843559265
+        ]
+      ],
+      "lime_top5_XGBoost": [
+        [
+          "num_printed_pages_off_hours",
+          -0.3185234412946267
+        ],
+        [
+          "total_files_burned",
+          -0.27450868875912604
+        ],
+        [
+          "burned_from_other",
+          -0.21166455664525236
+        ],
+        [
+          "entry_during_weekend",
+          -0.14171873184617256
+        ],
+        [
+          "entered_during_night_hours",
+          0.1410048795664707
+        ]
+      ],
+      "shap_top5_AE-MLP": [
+        [
+          "num_bw_prints",
+          -0.07069298752583562
+        ],
+        [
+          "num_unique_campus",
+          0.059240102164767446
+        ],
+        [
+          "num_exits",
+          0.05334382490429563
+        ],
+        [
+          "num_print_commands",
+          0.044588087464217094
+        ],
+        [
+          "ratio_color_prints",
+          0.03519062026403844
+        ]
+      ],
+      "lime_top5_AE-MLP": [
+        [
+          "burned_from_other",
+          -0.5247552767480658
+        ],
+        [
+          "is_abroad",
+          -0.40925948730774486
+        ],
+        [
+          "entered_during_night_hours",
+          -0.34275331577799995
+        ],
+        [
+          "is_hostile_country_trip",
+          -0.3251156697630676
+        ],
+        [
+          "num_printed_pages_off_hours",
+          -0.301577859474291
+        ]
+      ]
+    },
+    {
+      "test_index": 3691,
+      "p_xgb": 0.841435432434082,
+      "p_ae": 0.253618985414505,
+      "shap_top5_XGBoost": [
+        [
+          "has_foreign_citizenship",
+          1.3812006711959839
+        ],
+        [
+          "employee_classification",
+          0.41024670004844666
+        ],
+        [
+          "employee_seniority_years",
+          0.39638158679008484
+        ],
+        [
+          "num_print_commands",
+          0.37961673736572266
+        ],
+        [
+          "total_presence_minutes",
+          0.2815904915332794
+        ]
+      ],
+      "lime_top5_XGBoost": [
+        [
+          "num_printed_pages_off_hours",
+          -0.45013921445460103
+        ],
+        [
+          "total_files_burned",
+          -0.22591221644728945
+        ],
+        [
+          "burned_from_other",
+          -0.22167429720413165
+        ],
+        [
+          "early_entry_flag",
+          -0.18463949537455654
+        ],
+        [
+          "num_bw_prints",
+          -0.1222692916083181
+        ]
+      ],
+      "shap_top5_AE-MLP": [
+        [
+          "employee_seniority_years",
+          -0.07516570348467214
+        ],
+        [
+          "num_bw_prints",
+          -0.06777901814319194
+        ],
+        [
+          "num_exits",
+          -0.06422667626808107
+        ],
+        [
+          "num_print_commands",
+          0.04669877169188111
+        ],
+        [
+          "num_unique_campus",
+          0.041359464868437494
+        ]
+      ],
+      "lime_top5_AE-MLP": [
+        [
+          "burned_from_other",
+          -0.4953281979924383
+        ],
+        [
+          "is_hostile_country_trip",
+          -0.36100550282864
+        ],
+        [
+          "num_printed_pages_off_hours",
+          -0.3308586484285486
+        ],
+        [
+          "is_abroad",
+          -0.2851650850271642
+        ],
+        [
+          "is_official_trip",
+          -0.273074496035761
+        ]
+      ]
+    },
+    {
+      "test_index": 4466,
+      "p_xgb": 0.6722479462623596,
+      "p_ae": 0.2879599928855896,
+      "shap_top5_XGBoost": [
+        [
+          "employee_seniority_years",
+          0.768667995929718
+        ],
+        [
+          "num_print_commands",
+          0.3612629175186157
+        ],
+        [
+          "total_files_burned",
+          -0.2575715184211731
+        ],
+        [
+          "num_bw_prints",
+          -0.23412099480628967
+        ],
+        [
+          "is_contractor",
+          0.1740729957818985
+        ]
+      ],
+      "lime_top5_XGBoost": [
+        [
+          "num_printed_pages_off_hours",
+          -0.29461628288392283
+        ],
+        [
+          "total_files_burned",
+          -0.2759984040895894
+        ],
+        [
+          "hostility_country_level",
+          -0.24026036461164132
+        ],
+        [
+          "burned_from_other",
+          -0.19949589805873424
+        ],
+        [
+          "entered_during_night_hours",
+          0.18751603674762427
+        ]
+      ],
+      "shap_top5_AE-MLP": [
+        [
+          "num_unique_campus",
+          -0.09175584075506776
+        ],
+        [
+          "num_bw_prints",
+          -0.05316678057890385
+        ],
+        [
+          "num_print_commands",
+          0.04774370176251978
+        ],
+        [
+          "total_printed_pages",
+          -0.03566537619568408
+        ],
+        [
+          "has_foreign_citizenship",
+          -0.0318266768939793
+        ]
+      ],
+      "lime_top5_AE-MLP": [
+        [
+          "burned_from_other",
+          -0.48392510407275724
+        ],
+        [
+          "is_abroad",
+          -0.4090875489641485
+        ],
+        [
+          "is_hostile_country_trip",
+          -0.3382336089404424
+        ],
+        [
+          "hostility_country_level",
+          -0.3281031861109302
+        ],
+        [
+          "num_printed_pages_off_hours",
+          -0.2693539723985757
+        ]
+      ]
+    }
+  ],
+  "n_lime_subset_malicious": 56,
+  "n_caught_xgb_missed_ae_in_lime_subset": 17,
+  "shap_top10": {
+    "Random Forest": [
+      "employee_seniority_years",
+      "total_files_burned",
+      "num_bw_prints",
+      "employee_classification",
+      "total_printed_pages",
+      "num_unique_campus",
+      "max_request_classification",
+      "entry_during_weekend",
+      "avg_request_classification",
+      "num_print_commands"
+    ],
+    "XGBoost": [
+      "employee_seniority_years",
+      "total_files_burned",
+      "employee_classification",
+      "num_print_commands",
+      "num_bw_prints",
+      "num_unique_campus",
+      "total_printed_pages",
+      "has_foreign_citizenship",
+      "num_entries",
+      "is_contractor"
+    ],
+    "MLP": [
+      "num_unique_campus",
+      "total_presence_minutes",
+      "num_entries",
+      "num_exits",
+      "num_bw_prints",
+      "print_campuses",
+      "num_print_commands",
+      "total_files_burned",
+      "last_exit_minutes",
+      "employee_classification"
+    ],
+    "AE-MLP": [
+      "num_unique_campus",
+      "num_bw_prints",
+      "num_print_commands",
+      "num_exits",
+      "total_printed_pages",
+      "employee_classification",
+      "has_foreign_citizenship",
+      "burned_from_other",
+      "avg_request_classification",
+      "printed_from_other"
+    ]
+  },
+  "lime_top10": {
+    "Random Forest": [
+      "num_printed_pages_off_hours",
+      "num_bw_prints",
+      "entry_during_weekend",
+      "total_files_burned",
+      "max_request_classification",
+      "burned_from_other",
+      "total_printed_pages",
+      "avg_request_classification",
+      "num_unique_campus",
+      "printed_from_other"
+    ],
+    "XGBoost": [
+      "num_printed_pages_off_hours",
+      "total_files_burned",
+      "burned_from_other",
+      "entry_during_weekend",
+      "num_bw_prints",
+      "is_hostile_country_trip",
+      "entered_during_night_hours",
+      "has_criminal_record",
+      "is_contractor",
+      "num_unique_campus"
+    ],
+    "MLP": [
+      "burned_from_other",
+      "is_hostile_country_trip",
+      "total_files_burned",
+      "is_abroad",
+      "num_printed_pages_off_hours",
+      "num_burn_requests_off_hours",
+      "hostility_country_level",
+      "has_criminal_record",
+      "max_request_classification",
+      "entered_during_night_hours"
+    ],
+    "AE-MLP": [
+      "burned_from_other",
+      "is_abroad",
+      "is_hostile_country_trip",
+      "num_printed_pages_off_hours",
+      "printed_from_other",
+      "has_criminal_record",
+      "entered_during_night_hours",
+      "hostility_country_level",
+      "is_official_trip",
+      "num_print_commands_off_hours"
+    ]
+  },
+  "recon_vs_importance_d16": {
+    "spearman_r2_vs_xgb_shap": -0.19021879021879023,
+    "spearman_r2_vs_ae_shap": -0.08082368082368084,
+    "xgb_top10_r2": {
+      "employee_seniority_years": 0.9594357375725384,
+      "total_files_burned": 0.8770248106828814,
+      "employee_classification": 0.9494605762878543,
+      "num_print_commands": 0.9561354471608666,
+      "num_bw_prints": 0.9683417451913979,
+      "num_unique_campus": 0.9385811495160691,
+      "total_printed_pages": 0.9847021142607104,
+      "has_foreign_citizenship": 0.9887781493410691,
+      "num_entries": 0.9808415678910509,
+      "is_contractor": 0.9656879857328081
+    },
+    "mean_r2_xgb_top10": 0.9568989283637247,
+    "mean_r2_all": 0.962901912272343,
+    "features_r2_below_0.5": [],
+    "note": "R^2 of AE reconstruction per standardised feature on the test split, d=16; NaN for constant features",
+    "spearman_r2_vs_nonmedian_fraction": -0.3528731583061698,
+    "spearman_r2_vs_univariate_auc": -0.3013063909965356
+  },
+  "feature_profile": {
+    "univariate_abs_auc_minus_half_train": {
+      "employee_seniority_years": 0.03663507429427659,
+      "is_contractor": 0.01564591700133877,
+      "employee_classification": 0.03889519199063085,
+      "has_foreign_citizenship": 0.03321619812583665,
+      "has_criminal_record": 0.014181726907630532,
+      "has_medical_history": 0.009872824631860788,
+      "risk_travel_indicator": 8.366800535475338e-05,
+      "num_print_commands": 0.021890922962264026,
+      "total_printed_pages": 0.01964357737733624,
+      "num_print_commands_off_hours": 0.015028553946934586,
+      "num_printed_pages_off_hours": 0.019978203896576896,
+      "num_color_prints": 0.033581087093801365,
+      "num_bw_prints": 0.021355547832785926,
+      "ratio_color_prints": 0.02231451324037792,
+      "printed_from_other": 0.0394076305220884,
+      "print_campuses": 0.0023754027152787516,
+      "num_burn_requests": 0.09502251391778627,
+      "max_request_classification": 0.10168913606232155,
+      "avg_request_classification": 0.10002474688468277,
+      "num_burn_requests_off_hours": 0.03827111911501424,
+      "total_burn_volume_mb": 0.09025689577811458,
+      "total_files_burned": 0.10111500707761878,
+      "burned_from_other": 0.02853078982597057,
+      "burn_campuses": 0.09518084049719633,
+      "is_abroad": 0.0021335341365462668,
+      "is_hostile_country_trip": 0.005103748326639956,
+      "hostility_country_level": 0.005105498410419962,
+      "is_official_trip": 0.0009621820615796639,
+      "num_entries": 0.08766223906670867,
+      "num_exits": 0.08766223906670867,
+      "total_presence_minutes": 0.058680687161855816,
+      "entered_during_night_hours": 8.366800535475338e-05,
+      "num_unique_campus": 0.08152514677182632,
+      "early_entry_flag": 0.0007948460508701016,
+      "entry_during_weekend": 0.052250669344042766,
+      "first_entry_minutes": 0.009169962984468039,
+      "last_exit_minutes": 0.016477791324826296
+    },
+    "fraction_nonmedian_train": {
+      "employee_seniority_years": 0.9446536144578314,
+      "is_contractor": 0.12315930388219545,
+      "employee_classification": 0.4887884872824632,
+      "has_foreign_citizenship": 0.18758366800535475,
+      "has_criminal_record": 0.03769243641231593,
+      "has_medical_history": 0.16005689424364122,
+      "risk_travel_indicator": 8.366800535475234e-05,
+      "num_print_commands": 0.34437751004016065,
+      "total_printed_pages": 0.34437751004016065,
+      "num_print_commands_off_hours": 0.03957496653279786,
+      "num_printed_pages_off_hours": 0.05664323962516733,
+      "num_color_prints": 0.24531459170013387,
+      "num_bw_prints": 0.34437751004016065,
+      "ratio_color_prints": 0.3227074966532798,
+      "printed_from_other": 0.05747991967871486,
+      "print_campuses": 0.34437751004016065,
+      "num_burn_requests": 0.21812248995983935,
+      "max_request_classification": 0.17858935742971888,
+      "avg_request_classification": 0.19795850066934403,
+      "num_burn_requests_off_hours": 0.054007697456492636,
+      "total_burn_volume_mb": 0.21812248995983935,
+      "total_files_burned": 0.21812248995983935,
+      "burned_from_other": 0.02853078982597055,
+      "burn_campuses": 0.17808734939759036,
+      "is_abroad": 0.02296686746987952,
+      "is_hostile_country_trip": 0.006024096385542169,
+      "hostility_country_level": 0.006024096385542169,
+      "is_official_trip": 0.014014390896921018,
+      "num_entries": 0.5620398259705489,
+      "num_exits": 0.5620398259705489,
+      "total_presence_minutes": 0.9984521419009371,
+      "entered_during_night_hours": 0.0015896921017402945,
+      "num_unique_campus": 0.43666331994645247,
+      "early_entry_flag": 0.004643574297188755,
+      "entry_during_weekend": 0.08002844712182061,
+      "first_entry_minutes": 0.6060073627844712,
+      "last_exit_minutes": 0.6100234270414994
+    }
+  },
+  "recon_by_d_mean_r2": {
+    "8": 0.8544166252865033,
+    "16": 0.962901912272343,
+    "24": 0.9772681919462729,
+    "32": 0.9918383669225889
+  },
+  "recon_by_d_mean_r2_xgb_top10": {
+    "8": 0.7870781765835699,
+    "16": 0.9568989283637247,
+    "24": 0.9708908894078485,
+    "32": 0.9955451525460601
+  },
+  "grouped_cv_fold_info": [
+    {
+      "n_test": 6034,
+      "test_pos": 3046,
+      "test_employees": 334,
+      "test_malicious_employees": 17,
+      "shared_employees": 0
+    },
+    {
+      "n_test": 6033,
+      "test_pos": 3045,
+      "test_employees": 333,
+      "test_malicious_employees": 17,
+      "shared_employees": 0
+    },
+    {
+      "n_test": 5889,
+      "test_pos": 2901,
+      "test_employees": 332,
+      "test_malicious_employees": 16,
+      "shared_employees": 0
+    },
+    {
+      "n_test": 5890,
+      "test_pos": 2902,
+      "test_employees": 332,
+      "test_malicious_employees": 16,
+      "shared_employees": 0
+    },
+    {
+      "n_test": 6034,
+      "test_pos": 3046,
+      "test_employees": 334,
+      "test_malicious_employees": 17,
+      "shared_employees": 0
+    }
+  ],
+  "grouped_cv_summary": {
+    "Random Forest": {
+      "accuracy": {
+        "mean": 0.7185605882858452,
+        "sd": 0.01758051751819049
+      },
+      "precision": {
+        "mean": 0.7788881167989556,
+        "sd": 0.02406012915205747
+      },
+      "recall": {
+        "mean": 0.6111317713637565,
+        "sd": 0.028648819918931173
+      },
+      "f1": {
+        "mean": 0.6844378515992339,
+        "sd": 0.02122685871905847
+      },
+      "roc_auc": {
+        "mean": 0.7165421294552932,
+        "sd": 0.020575946436680363
+      }
+    },
+    "XGBoost": {
+      "accuracy": {
+        "mean": 0.6568408406863748,
+        "sd": 0.00880059014998035
+      },
+      "precision": {
+        "mean": 0.7582835477796549,
+        "sd": 0.030866534249507464
+      },
+      "recall": {
+        "mean": 0.461442544334413,
+        "sd": 0.006612210354129563
+      },
+      "f1": {
+        "mean": 0.5734800104818707,
+        "sd": 0.009853676894983999
+      },
+      "roc_auc": {
+        "mean": 0.7044830337103322,
+        "sd": 0.015090294974624156
+      }
+    },
+    "MLP": {
+      "accuracy": {
+        "mean": 0.7017705710407501,
+        "sd": 0.022849338486141877
+      },
+      "precision": {
+        "mean": 0.7719327467133212,
+        "sd": 0.04028645001863344
+      },
+      "recall": {
+        "mean": 0.5752918123672901,
+        "sd": 0.0212380143216984
+      },
+      "f1": {
+        "mean": 0.6587153353492763,
+        "sd": 0.02215905695018393
+      },
+      "roc_auc": {
+        "mean": 0.7433455489402494,
+        "sd": 0.020956465033641885
+      }
+    },
+    "AE-MLP": {
+      "accuracy": {
+        "mean": 0.7333828317414056,
+        "sd": 0.010806177604444375
+      },
+      "precision": {
+        "mean": 0.8229184810520446,
+        "sd": 0.0204914686641124
+      },
+      "recall": {
+        "mean": 0.5950764448247222,
+        "sd": 0.024863838426942602
+      },
+      "f1": {
+        "mean": 0.6902621991848783,
+        "sd": 0.017360468058815078
+      },
+      "roc_auc": {
+        "mean": 0.7914769535087689,
+        "sd": 0.015624549536584587
+      }
+    }
+  },
+  "grouped_cv_folds": {
+    "Random Forest": [
+      {
+        "accuracy": 0.7316871063970832,
+        "precision": 0.8111644134321849,
+        "recall": 0.6106369008535785,
+        "f1": 0.696759692826372,
+        "roc_auc": 0.74186596462453
+      },
+      {
+        "accuracy": 0.7155643958229736,
+        "precision": 0.7938965059708094,
+        "recall": 0.5894909688013136,
+        "f1": 0.6765925367508481,
+        "roc_auc": 0.7104958971078621
+      },
+      {
+        "accuracy": 0.7447784004075395,
+        "precision": 0.7846091205211726,
+        "recall": 0.6642537056187522,
+        "f1": 0.7194325182004854,
+        "roc_auc": 0.7375144609230904
+      },
+      {
+        "accuracy": 0.7032258064516129,
+        "precision": 0.7426408746846089,
+        "recall": 0.6085458304617505,
+        "f1": 0.668939393939394,
+        "roc_auc": 0.686692785384589
+      },
+      {
+        "accuracy": 0.6975472323500166,
+        "precision": 0.7621296693860026,
+        "recall": 0.5827314510833881,
+        "f1": 0.6604651162790698,
+        "roc_auc": 0.7061415392363941
+      }
+    ],
+    "XGBoost": [
+      {
+        "accuracy": 0.6711965528670865,
+        "precision": 0.8027366020524516,
+        "recall": 0.46224556795797767,
+        "f1": 0.5866666666666667,
+        "roc_auc": 0.7068998251706762
+      },
+      {
+        "accuracy": 0.6610309961876347,
+        "precision": 0.7762430939226519,
+        "recall": 0.4614121510673235,
+        "f1": 0.5787847579814624,
+        "roc_auc": 0.7318858356249299
+      },
+      {
+        "accuracy": 0.6469689251146205,
+        "precision": 0.7290969899665551,
+        "recall": 0.45087900723888313,
+        "f1": 0.5571884984025559,
+        "roc_auc": 0.6874600550887913
+      },
+      {
+        "accuracy": 0.6487266553480475,
+        "precision": 0.7186351706036745,
+        "recall": 0.4717436250861475,
+        "f1": 0.5695860203869357,
+        "roc_auc": 0.7003399538886075
+      },
+      {
+        "accuracy": 0.6562810739144845,
+        "precision": 0.7647058823529411,
+        "recall": 0.4609323703217334,
+        "f1": 0.5751741089717329,
+        "roc_auc": 0.695829498778656
+      }
+    ],
+    "MLP": [
+      {
+        "accuracy": 0.6927411335764004,
+        "precision": 0.7470978441127695,
+        "recall": 0.5915955351280368,
+        "f1": 0.6603151337486258,
+        "roc_auc": 0.7277883694990072
+      },
+      {
+        "accuracy": 0.7067793800762473,
+        "precision": 0.8118279569892473,
+        "recall": 0.5454844006568145,
+        "f1": 0.6525240620703202,
+        "roc_auc": 0.7558677512458152
+      },
+      {
+        "accuracy": 0.7437595517065716,
+        "precision": 0.827683615819209,
+        "recall": 0.6059979317476732,
+        "f1": 0.6997014925373134,
+        "roc_auc": 0.7754030023345133
+      },
+      {
+        "accuracy": 0.6796264855687606,
+        "precision": 0.7244582043343654,
+        "recall": 0.5644383184011027,
+        "f1": 0.6345148169668797,
+        "roc_auc": 0.7156395510828059
+      },
+      {
+        "accuracy": 0.6859463042757706,
+        "precision": 0.7485961123110151,
+        "recall": 0.5689428759028233,
+        "f1": 0.646521171423242,
+        "roc_auc": 0.7420290705391054
+      }
+    ],
+    "AE-MLP": [
+      {
+        "accuracy": 0.7495856811402055,
+        "precision": 0.8306764325721672,
+        "recall": 0.6329612606697308,
+        "f1": 0.71846469163406,
+        "roc_auc": 0.8021225303929661
+      },
+      {
+        "accuracy": 0.736615282612299,
+        "precision": 0.8582677165354331,
+        "recall": 0.5727422003284073,
+        "f1": 0.6870198936379752,
+        "roc_auc": 0.8095141375573449
+      },
+      {
+        "accuracy": 0.7374766513839361,
+        "precision": 0.8055931438881371,
+        "recall": 0.6156497759393312,
+        "f1": 0.6979288784681517,
+        "roc_auc": 0.798579126341053
+      },
+      {
+        "accuracy": 0.7186757215619695,
+        "precision": 0.8011611030478955,
+        "recall": 0.5706409372846313,
+        "f1": 0.666532501509358,
+        "roc_auc": 0.7803388490788331
+      },
+      {
+        "accuracy": 0.7245608220086178,
+        "precision": 0.8188940092165898,
+        "recall": 0.5833880499015102,
+        "f1": 0.6813650306748467,
+        "roc_auc": 0.7668301241736479
+      }
+    ]
+  },
+  "grouped_ablation_folds": {
+    "8": [
+      {
+        "accuracy": 0.7431223069274113,
+        "precision": 0.7970611596505163,
+        "recall": 0.6588969139855548,
+        "f1": 0.7214234363767074,
+        "roc_auc": 0.8097708188850827
+      },
+      {
+        "accuracy": 0.7076081551466932,
+        "precision": 0.8101694915254237,
+        "recall": 0.5494252873563218,
+        "f1": 0.6547945205479452,
+        "roc_auc": 0.7856039923239757
+      },
+      {
+        "accuracy": 0.717609101715062,
+        "precision": 0.805528134254689,
+        "recall": 0.562564632885212,
+        "f1": 0.6624720925512482,
+        "roc_auc": 0.7884306385602158
+      },
+      {
+        "accuracy": 0.7027164685908319,
+        "precision": 0.7538597265108072,
+        "recall": 0.5889042039972433,
+        "f1": 0.661249758173728,
+        "roc_auc": 0.7715430409900572
+      },
+      {
+        "accuracy": 0.6793172025190587,
+        "precision": 0.7690072639225182,
+        "recall": 0.5213394615889692,
+        "f1": 0.6214048131481119,
+        "roc_auc": 0.719027071296787
+      }
+    ],
+    "24": [
+      {
+        "accuracy": 0.7500828637719589,
+        "precision": 0.8473351400180669,
+        "recall": 0.6158896913985554,
+        "f1": 0.7133079847908745,
+        "roc_auc": 0.8038704390773863
+      },
+      {
+        "accuracy": 0.7381070777391016,
+        "precision": 0.8708860759493671,
+        "recall": 0.5648604269293924,
+        "f1": 0.6852589641434262,
+        "roc_auc": 0.8200942796912885
+      },
+      {
+        "accuracy": 0.7374766513839361,
+        "precision": 0.7975406236275802,
+        "recall": 0.6259910375732506,
+        "f1": 0.701429123213596,
+        "roc_auc": 0.7972473601172472
+      },
+      {
+        "accuracy": 0.7200339558573854,
+        "precision": 0.7981913374583531,
+        "recall": 0.5778773259820813,
+        "f1": 0.6703977613431941,
+        "roc_auc": 0.7805477019495395
+      },
+      {
+        "accuracy": 0.7364932051706994,
+        "precision": 0.8351749539594844,
+        "recall": 0.5955351280367696,
+        "f1": 0.6952855500191645,
+        "roc_auc": 0.7838972436034355
+      }
+    ],
+    "32": [
+      {
+        "accuracy": 0.7371561153463706,
+        "precision": 0.823868677905945,
+        "recall": 0.6096520026263953,
+        "f1": 0.7007547169811321,
+        "roc_auc": 0.7642645434001271
+      },
+      {
+        "accuracy": 0.7387700977954583,
+        "precision": 0.8602256007846983,
+        "recall": 0.5760262725779968,
+        "f1": 0.6900078678206137,
+        "roc_auc": 0.809036968893637
+      },
+      {
+        "accuracy": 0.7300050942435048,
+        "precision": 0.7614678899082569,
+        "recall": 0.6580489486384006,
+        "f1": 0.705991124260355,
+        "roc_auc": 0.7994022510817715
+      },
+      {
+        "accuracy": 0.7259762308998302,
+        "precision": 0.8178677196446199,
+        "recall": 0.5709855272226051,
+        "f1": 0.6724837662337663,
+        "roc_auc": 0.7597251514673442
+      },
+      {
+        "accuracy": 0.7338415644680146,
+        "precision": 0.8345724907063197,
+        "recall": 0.5896257386736704,
+        "f1": 0.6910350134667179,
+        "roc_auc": 0.7702020052193893
+      }
+    ],
+    "none": [
+      {
+        "accuracy": 0.6940669539277428,
+        "precision": 0.772975432211101,
+        "recall": 0.5577806959947472,
+        "f1": 0.6479786422578184,
+        "roc_auc": 0.7179952025216207
+      },
+      {
+        "accuracy": 0.7188794961047572,
+        "precision": 0.8023307933662035,
+        "recall": 0.5878489326765188,
+        "f1": 0.6785443517816527,
+        "roc_auc": 0.7710192164388259
+      },
+      {
+        "accuracy": 0.7313635591781287,
+        "precision": 0.8157012924844423,
+        "recall": 0.5873836608066184,
+        "f1": 0.6829659318637274,
+        "roc_auc": 0.7633916684778872
+      },
+      {
+        "accuracy": 0.6874363327674023,
+        "precision": 0.7554164660568127,
+        "recall": 0.5406616126809097,
+        "f1": 0.6302470375577425,
+        "roc_auc": 0.7185994725513587
+      },
+      {
+        "accuracy": 0.6899237653297978,
+        "precision": 0.7389182594550631,
+        "recall": 0.5965200262639527,
+        "f1": 0.6601271571298819,
+        "roc_auc": 0.7545805898138406
+      }
+    ],
+    "16": [
+      {
+        "accuracy": 0.7495856811402055,
+        "precision": 0.8306764325721672,
+        "recall": 0.6329612606697308,
+        "f1": 0.71846469163406,
+        "roc_auc": 0.8021225303929661
+      },
+      {
+        "accuracy": 0.736615282612299,
+        "precision": 0.8582677165354331,
+        "recall": 0.5727422003284073,
+        "f1": 0.6870198936379752,
+        "roc_auc": 0.8095141375573449
+      },
+      {
+        "accuracy": 0.7374766513839361,
+        "precision": 0.8055931438881371,
+        "recall": 0.6156497759393312,
+        "f1": 0.6979288784681517,
+        "roc_auc": 0.798579126341053
+      },
+      {
+        "accuracy": 0.7186757215619695,
+        "precision": 0.8011611030478955,
+        "recall": 0.5706409372846313,
+        "f1": 0.666532501509358,
+        "roc_auc": 0.7803388490788331
+      },
+      {
+        "accuracy": 0.7245608220086178,
+        "precision": 0.8188940092165898,
+        "recall": 0.5833880499015102,
+        "f1": 0.6813650306748467,
+        "roc_auc": 0.7668301241736479
+      }
+    ]
+  },
+  "wilcoxon_grouped_ablation": {
+    "d=8 vs d=16": {
+      "recall": {
+        "p": 0.4375,
+        "wins_a": 2
+      },
+      "roc_auc": {
+        "p": 0.125,
+        "wins_a": 1
+      },
+      "f1": {
+        "p": 0.125,
+        "wins_a": 1
+      }
+    },
+    "d=16 vs d=none": {
+      "recall": {
+        "p": 0.3125,
+        "wins_a": 3
+      },
+      "roc_auc": {
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    },
+    "d=24 vs d=none": {
+      "recall": {
+        "p": 0.3125,
+        "wins_a": 3
+      },
+      "roc_auc": {
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    },
+    "d=32 vs d=none": {
+      "recall": {
+        "p": 0.3125,
+        "wins_a": 3
+      },
+      "roc_auc": {
+        "p": 0.0625,
+        "wins_a": 5
+      },
+      "f1": {
+        "p": 0.0625,
+        "wins_a": 5
+      }
+    }
+  },
+  "grouped_ablation_summary": {
+    "8": {
+      "accuracy": {
+        "mean": 0.7100746469798114,
+        "sd": 0.02076132267989162
+      },
+      "precision": {
+        "mean": 0.7871251551727909,
+        "sd": 0.021923877346061153
+      },
+      "recall": {
+        "mean": 0.5762260999626603,
+        "sd": 0.04671757725771393
+      },
+      "f1": {
+        "mean": 0.6642689241595481,
+        "sd": 0.032267874334874325
+      },
+      "roc_auc": {
+        "mean": 0.7748751124112235,
+        "sd": 0.030485005756743937
+      }
+    },
+    "24": {
+      "accuracy": {
+        "mean": 0.7364387507846162,
+        "sd": 0.009582720214815474
+      },
+      "precision": {
+        "mean": 0.8298256262025703,
+        "sd": 0.0285103789190351
+      },
+      "recall": {
+        "mean": 0.5960307219840099,
+        "sd": 0.022774450026158886
+      },
+      "f1": {
+        "mean": 0.693135876702051,
+        "sd": 0.014555965233179478
+      },
+      "roc_auc": {
+        "mean": 0.7971314048877793,
+        "sd": 0.014303033767067581
+      }
+    },
+    "32": {
+      "accuracy": {
+        "mean": 0.7331498205506357,
+        "sd": 0.004679019469314893
+      },
+      "precision": {
+        "mean": 0.819600475789968,
+        "sd": 0.032481316309378575
+      },
+      "recall": {
+        "mean": 0.6008676979478136,
+        "sd": 0.03156986420370569
+      },
+      "f1": {
+        "mean": 0.6920544977525169,
+        "sd": 0.011473142093699661
+      },
+      "roc_auc": {
+        "mean": 0.7805261840124538,
+        "sd": 0.019863953990305303
+      }
+    },
+    "none": {
+      "accuracy": {
+        "mean": 0.7043340214615658,
+        "sd": 0.017554297379837897
+      },
+      "precision": {
+        "mean": 0.7770684487147246,
+        "sd": 0.02853657566244055
+      },
+      "recall": {
+        "mean": 0.5740389856845494,
+        "sd": 0.021225330093211623
+      },
+      "f1": {
+        "mean": 0.6599726241181646,
+        "sd": 0.01949918586591811
+      },
+      "roc_auc": {
+        "mean": 0.7451172299607066,
+        "sd": 0.022508749484448694
+      }
+    },
+    "16": {
+      "accuracy": {
+        "mean": 0.7333828317414056,
+        "sd": 0.010806177604444375
+      },
+      "precision": {
+        "mean": 0.8229184810520446,
+        "sd": 0.0204914686641124
+      },
+      "recall": {
+        "mean": 0.5950764448247222,
+        "sd": 0.024863838426942602
+      },
+      "f1": {
+        "mean": 0.6902621991848783,
+        "sd": 0.017360468058815078
+      },
+      "roc_auc": {
+        "mean": 0.7914769535087689,
+        "sd": 0.015624549536584587
+      }
+    }
+  },
+  "employee_constant_features": [
+    "employee_seniority_years",
+    "is_contractor",
+    "employee_classification",
+    "has_foreign_citizenship",
+    "has_criminal_record",
+    "has_medical_history"
+  ],
+  "n_employee_constant_in_shap_top10": {
+    "Random Forest": 2,
+    "XGBoost": 4,
+    "MLP": 1,
+    "AE-MLP": 2
+  },
+  "n_employee_constant_in_shap_top5": {
+    "Random Forest": 2,
+    "XGBoost": 2,
+    "MLP": 0,
+    "AE-MLP": 0
+  },
+  "n_employee_constant_in_lime_top10": {
+    "Random Forest": 0,
+    "XGBoost": 2,
+    "MLP": 1,
+    "AE-MLP": 1
+  },
+  "chance_topk_overlap": {
+    "top10": 0.2702702702702703,
+    "top5": 0.13513513513513514,
+    "note": "expected overlap fraction of two random top-k sets out of 37 features"
+  }
+}
