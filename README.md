@@ -6,6 +6,7 @@ Code for the insider threat detection experiments by Kitoye Ebire Okonny (Ignati
 - `experiments_documented.py`: five-fold stratified cross-validation, pairwise Wilcoxon signed-rank tests, the AE-MLP ablation study, and confusion matrices for Random Forest, XGBoost, MLP and the autoencoder pipeline.
 - `thesis_validation_pipeline.ipynb`: Google Colab validation pipeline (XGBoost and TensorFlow).
 - `lime_explanation_mlp.ipynb`: LIME explanations for the MLP model.
+- `explain-or-abstain-chapter/`: code, result files and figure scripts for the book chapter "Explain or Abstain: An Explanation-Gated Language Model Agent for Insider-Threat Triage" (Springer, Studies in Computational Intelligence). See its own README.
 
 ## Data
 The data is not included here. Download the Insider Threat Dataset for Classified Environments (Bdil, 2025) from Kaggle:
