@@ -1,7 +1,7 @@
 {
   "title": "insider-threat-xai: code for explainable insider threat detection and the Recall-Compression Paradox",
   "upload_type": "software",
-  "description": "Code and results for explainable insider threat detection: ensemble and deep learning baselines, autoencoder bottleneck ablation (Recall-Compression Paradox), SHAP and LIME agreement, and employee-grouped validation. Seed 42. The dataset is not included.",
+  "description": "Code and results for explainable insider threat detection: ensemble and deep learning baselines, autoencoder bottleneck ablation (Recall-Compression Paradox), SHAP and LIME agreement, and employee-grouped validation, and the identity leakage experiments on the Kaggle and CERT datasets (Who, Not What). Seed 42. The dataset is not included.",
   "creators": [
     {"name": "Okonny, Kitoye Ebire", "affiliation": "Ignatius Ajuru University of Education", "orcid": "0009-0009-8646-0422"}
   ],

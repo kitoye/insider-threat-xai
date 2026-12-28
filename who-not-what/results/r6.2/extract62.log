@@ -1,0 +1,64 @@
+headers {'logon': ['id', 'date', 'user', 'pc', 'activity'], 'device': ['id', 'date', 'user', 'pc', 'file_tree', 'activity'], 'file': ['id', 'date', 'user', 'pc', 'filename', 'activity', 'to_removable_media', 'from_removable_media', 'content'], 'email': ['id', 'date', 'user', 'pc', 'to', 'cc', 'bcc', 'from', 'activity', 'size', 'attachments', 'content'], 'http': ['id', 'date', 'user', 'pc', 'url', 'activity', 'content']}
+2 logon (3530285,)
+3 logon (1394010, 9) 1948933
+4 device (198993, 5) 778354
+7 file (308647, 13) 2014883
+17 email (1161978, 10) 3832466
+152 http (1391239, 12) 117025216
+/tmp/w/extract.py:47: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  T['first_min']=T.first_min.fillna(T.first_min.median()); T['last_min']=T.last_min.fillna(T.last_min.median()); T=T.fillna(0); T['weekend']=(T.d.dt.dayofweek>=5).astype(int)
+users whose attribute changes over time {'role': 0, 'business_unit': 0, 'functional_unit': 0, 'department': 0, 'team': 0, 'supervisor': 0}
+insiders listed 5 {'1': 1, '2': 1, '3': 1, '4': 1, '5': 1}
+answer files missing [] 0
+rows 1394010 users 4000 insiders 5 malicious days 44 listed 44 {2: 29, 4: 9, 1: 3, 3: 2, 5: 1} NaN 65645 dates 2010-01-02 00:00:00 2011-06-01 00:00:00
+                                       mean                  max
+d                2010-09-10 12:16:37.931435  2011-06-01 00:00:00
+n_logon                            1.398077                 10.0
+n_logoff                           1.134391                  8.0
+n_logon_off                        0.134581                  9.0
+n_pc                               1.122495                  7.0
+n_new_pc                           0.111308                  6.0
+first_min                        470.768395               1228.0
+last_min                        1048.506102               1439.0
+n_dev                              0.558356                 10.0
+n_dev_off                          0.041012                 10.0
+n_dev_pc                           0.150996                  5.0
+n_file                             1.445386                 77.0
+n_file_off                         0.103636                 73.0
+n_file_uniq                        0.826978                 60.0
+n_file_exe                         0.022837                 23.0
+n_file_doc                         1.248739                 58.0
+n_file_oth                          0.17381                 27.0
+n_file_to_usb                      0.419464                 58.0
+n_file_from_usb                    0.697006                 28.0
+n_file_write                       0.180146                 57.0
+n_file_copy                        0.520411                 23.0
+n_file_delete                      0.273168                 16.0
+n_mail                             2.749239                 23.0
+n_mail_off                         0.074667                 18.0
+mail_size                    1175223.708311           48628206.0
+mail_att                           1.233273                 48.0
+mail_rcpt                          6.325021                 76.0
+n_mail_ext0                        1.187996                 18.0
+n_mail_personal                    1.043351                 16.0
+n_mail_bcc                         0.395745                 14.0
+n_web                              83.94862                380.0
+n_web_off                          2.297046                307.0
+n_dom                             24.063464                 82.0
+web_cloud                          0.495269                 80.0
+web_leak                           0.000005                  4.0
+web_job                            1.099179                100.0
+web_social                         0.959934                118.0
+web_hack                           0.337392                 59.0
+web_upload                         0.150932                 21.0
+web_download                        1.01408                 99.0
+no_logon                                0.0                  0.0
+weekend                            0.020752                  1.0
+O                                 33.170938                 50.0
+C                                 31.128561                 50.0
+E                                 29.023955                 50.0
+A                                 29.035203                 50.0
+N                                 29.552439                 50.0
+scenario                           0.003216                  5.0
+mal                                0.000032                  1.0
+161 done 778856110
